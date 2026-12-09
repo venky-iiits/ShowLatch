@@ -4,6 +4,11 @@ ShowLatch is a cinema ticket booking app with movie discovery, showtimes, and an
 
 The local demo includes **The Lantern Express**, **Orbit of the Tide**, and **Sunday in Copper**. It needs MongoDB and Clerk to run the booking demo. Add Stripe test credentials to complete a test payment.
 
+## Hosted demo
+
+- [Open ShowLatch on Vercel](https://client-seven-mu-47.vercel.app/)
+- [ShowLatch API on Render](https://showlatch.onrender.com) · [API readiness](https://showlatch.onrender.com/api/health/ready)
+
 ## Features
 
 - **Movie discovery** with Now Showing, upcoming releases, search, trailers, and favorites in TMDB mode.
