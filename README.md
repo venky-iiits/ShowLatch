@@ -108,13 +108,7 @@ npm --prefix client run build
 
 The optional MongoDB integration tests need a disposable replica-set database. Configuration is documented in [server/.env.example](server/.env.example).
 
-## Interface preview
 
-These screenshots come from the upstream project and show the seat map and booking history.
-
-| Seat map | My Bookings |
-| --- | --- |
-| ![Cinema seat map](images/client/seatlayout.png) | ![Booking history](images/client/my_booking.png) |
 
 ## Credits and license
 
