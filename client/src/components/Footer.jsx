@@ -60,8 +60,8 @@ const Footer = () => {
             <h2 className="font-semibold mb-2 md:mb-5 text-white">Get in touch</h2>
             {/* Tap to call or write, rather than copying the text by hand. */}
             <div className="text-sm md:space-y-2 text-gray-400">
-              <p><a href="tel:0981025559" className="inline-flex min-h-11 min-w-11 items-center md:min-h-0 md:min-w-0 hover:text-white transition-colors">098 1025559</a></p>
-              <p><a href="mailto:hhprolay@gmail.com" className="inline-flex min-h-11 min-w-11 items-center md:min-h-0 md:min-w-0 hover:text-white transition-colors">hhprolay@gmail.com</a></p>
+              <p><a href="tel:6304899978" className="inline-flex min-h-11 min-w-11 items-center md:min-h-0 md:min-w-0 hover:text-white transition-colors">6304899978</a></p>
+              <p><a href="mailto:nagavenkateshaaraveti@gmail.com" className="inline-flex min-h-11 min-w-11 items-center md:min-h-0 md:min-w-0 hover:text-white transition-colors">nagavenkateshaaraveti@gmail.com</a></p>
                         </div>
                         {/* Social links */}
                         <div className="flex items-center gap-1 mt-3 -ml-2.5" >
