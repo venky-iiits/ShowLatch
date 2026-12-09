@@ -113,4 +113,4 @@ These screenshots come from the upstream project and show the seat map and booki
 
 ## Credits and license
 
-ShowLatch is maintained in [venky-iiits/ShowLatch](https://github.com/venky-iiits/ShowLatch). It is adapted from [NitroCine by Hoang Duc](https://github.com/HoangDuc1003/Cinema-booking), which provides the original booking engine and interface. The [MIT license](LICENSE) and original copyright notice are included.
+ShowLatch is maintained in [venky-iiits/ShowLatch](https://github.com/venky-iiits/ShowLatch)
