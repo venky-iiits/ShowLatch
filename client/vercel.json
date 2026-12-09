@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/__clerk",
+      "destination": "/api/clerk-proxy"
+    },
+    {
+      "source": "/__clerk/(.*)",
+      "destination": "/api/clerk-proxy?_clerk_path=/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import { useClerk, useUser } from '@clerk/react'
+import { useSearchParams } from 'react-router-dom'
+import Loading from '../components/Loading'
+import BlurCircle from '../components/BlurCircle'
+import AnimatedCard from '../components/AnimatedCard'
+import timeFormat from '../lib/timeFormat'
+import { dateFormat } from '../lib/dateFormat'
+import { useAppContext } from '../context/AppContext'
+import { Ticket, Clock, MapPin, CreditCard, Trash2 } from 'lucide-react'
+import toast from 'react-hot-toast'
+import MovieGrid from '../components/MovieGrid'
+import { fetchPopularMovies } from '../services/tmdb'
+import { fetchDemoMovies, LOCAL_DEMO_MODE } from '../services/demoCatalog.js'
+import { getTmdbImageUrl } from '../components/hero/heroImages'
+import { CURRENCY as currency, formatPrice } from '../lib/formatPrice'
+
+const PAYMENT_CHECK_ATTEMPTS = 8;
+const PAYMENT_CHECK_INTERVAL_MS = 2000;
+
+const MyBookings = () => {
+  const [bookings, setBookings] = useState([])
+  const [suggestions, setSuggestions] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [bookingsError, setBookingsError] = useState(false)
+  const [paymentCheck, setPaymentCheck] = useState('')
+  const [reload, setReload] = useState(0)
+  const { axios } = useAppContext();
+  const { user, isLoaded: clerkLoaded } = useUser();
+  const { openSignIn } = useClerk();
+  const userId = user?.id;
+  const [searchParams] = useSearchParams();
+  const checkout = searchParams.get('checkout');
+  const checkoutIds = useMemo(() => new Set(
+    (checkout || '').split(',').filter((id) => /^[\da-f]{24}$/i.test(id)),
+  ), [checkout]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const loadSuggestions = LOCAL_DEMO_MODE ? fetchDemoMovies : fetchPopularMovies;
+    loadSuggestions({ signal: controller.signal }).then(data => {
+      if (!controller.signal.aborted) setSuggestions(Array.isArray(data) ? data.slice(0, 4) : []);
+    }).catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!userId) return undefined;
+    const controller = new AbortController();
+    let timer;
+    let attempts = 0;
+
+    const loadBookings = async () => {
+      setBookingsError(false);
+      if (checkoutIds.size) setPaymentCheck('checking');
+      try {
+        const { data } = await axios.get('/api/booking/my-bookings', {
+          signal: controller.signal,
+          timeout: 8000,
+        });
+        if (controller.signal.aborted) return;
+        if (!data.success || !Array.isArray(data.bookings)) throw new Error('Invalid bookings response');
+        setBookings(data.bookings);
+        if (checkoutIds.size) {
+          const paidIds = new Set(data.bookings.filter((booking) => booking.isPaid).map((booking) => booking._id));
+          if ([...checkoutIds].every((id) => paidIds.has(id))) {
+            setPaymentCheck('confirmed');
+          } else if (++attempts < PAYMENT_CHECK_ATTEMPTS) {
+            timer = setTimeout(() => void loadBookings(), PAYMENT_CHECK_INTERVAL_MS);
+          } else {
+            setPaymentCheck('waiting');
+          }
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setBookingsError(true);
+          setPaymentCheck('');
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    };
+
+    void loadBookings();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [userId, axios, checkoutIds, reload]);
+
+  // Sort newest first
+  const sortedBookings = useMemo(() => {
+    return [...bookings].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  }, [bookings]);
+
+  // Calculate unpaid totals
+  const unpaidBookings = useMemo(() => sortedBookings.filter((booking) => {
+    if (booking.isPaid || booking.status === 'expired' || checkoutIds.has(booking._id)) return false
+    return !booking.holdExpiresAt || new Date(booking.holdExpiresAt) > new Date()
+  }), [sortedBookings, checkoutIds]);
+  const totalAmount = useMemo(() => unpaidBookings.reduce((sum, b) => sum + Number(b.amount || 0), 0), [unpaidBookings]);
+
+  // Pay Now → create Stripe session and redirect to checkout
+  const handlePayNow = useCallback(async (item) => {
+    const toastId = toast.loading('Redirecting to payment...', {
+      style: { background: '#1a1a1a', color: '#fff', border: '1px solid #333' }
+    });
+    try {
+      const { data } = await axios.post('/api/booking/pay-now', { bookingId: item._id });
+      if (data.success) {
+        toast.dismiss(toastId);
+        window.location.href = data.url;
+      } else {
+        toast.error(data.message || 'Payment failed', { id: toastId });
+      }
+    } catch (error) {
+      const paymentState = error.response?.data
+      if (paymentState?.bookingId && paymentState?.holdExpiresAt) {
+        setBookings((current) => current.map((booking) => (
+          booking._id === paymentState.bookingId
+            ? { ...booking, holdExpiresAt: paymentState.holdExpiresAt }
+            : booking
+        )))
+      }
+      toast.error(paymentState?.message || error.message || 'Payment error', { id: toastId });
+    }
+  }, [axios]);
+
+  // Delete unpaid booking
+  const handleDelete = useCallback(async (id) => {
+    const toastId = toast.loading('Deleting booking...', {
+      style: { background: '#1a1a1a', color: '#fff', border: '1px solid #333' }
+    });
+    try {
+      const { data } = await axios.delete(`/api/booking/${id}`);
+      if (data.success) {
+        toast.success('Booking deleted', { id: toastId });
+        setBookings(prev => prev.filter(b => b._id !== id));
+      } else {
+        toast.error(data.message || 'Failed to delete', { id: toastId });
+      }
+    } catch (error) {
+      toast.error(error.message || 'Error deleting booking', { id: toastId });
+    }
+  }, [axios]);
+
+  // Pay All
+  const handlePayAll = useCallback(async () => {
+    if (!unpaidBookings.length) return;
+    const toastId = toast.loading('Processing payment...', {
+      style: { background: '#1a1a1a', color: '#fff', border: '1px solid #333' }
+    });
+    try {
+      const { data } = await axios.post('/api/booking/pay-all', {});
+      if (data.success) {
+        toast.dismiss(toastId);
+        window.location.href = data.url;
+      } else {
+        toast.error(data.message || 'Payment failed', { id: toastId });
+      }
+    } catch (error) {
+      const paymentState = error.response?.data
+      if (paymentState?.bookingIds?.length && paymentState?.holdExpiresAt) {
+        const affected = new Set(paymentState.bookingIds.map(String))
+        setBookings((current) => current.map((booking) => (
+          affected.has(String(booking._id))
+            ? { ...booking, holdExpiresAt: paymentState.holdExpiresAt }
+            : booking
+        )))
+      }
+      toast.error(paymentState?.message || error.message || 'Payment error', { id: toastId });
+    }
+  }, [axios, unpaidBookings]);
+
+  if (!clerkLoaded || (userId && isLoading && !sortedBookings.length)) {
+    return <Loading message="Loading your bookings..." />;
+  }
+
+  if (!userId) {
+    return (
+      <section className="catalog-state-panel mx-auto my-24 max-w-xl">
+        <h1>My Bookings</h1>
+        <p>Sign in to see your tickets.</p>
+        <button type="button" className="catalog-state-panel__button" onClick={() => openSignIn()}>
+          Sign in
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <div className='relative px-4 sm:px-6 md:px-16 lg:px-40 pt-24 sm:pt-30 min-h-[80vh] mb-10'>
+      {/* Background effects */}
+      <div
+        className="absolute left-1/2 -translate-x-1/2 w-[120%] sm:w-[150%] h-45 rounded-[100%] blur-[120px] animate-slow-pulse pointer-events-none"
+        style={{ top: '-20px', zIndex: 0, background: 'rgba(0, 123, 255, 0.5)' }}
+      />
+      <BlurCircle top='100px' left='100px' />
+      <BlurCircle bottom='0px' right='200px' />
+
+      <h1 className='relative z-10 text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-8'>My Bookings</h1>
+
+      {(bookingsError || paymentCheck) && (
+        <div className="relative z-10 mb-6 rounded-xl border border-white/15 bg-white/5 p-4" role="status">
+          {bookingsError && <p>We couldn’t load your bookings.</p>}
+          {paymentCheck === 'checking' && <p>Checking payment confirmation…</p>}
+          {paymentCheck === 'waiting' && <p>Payment confirmation is still pending. You can check again here.</p>}
+          {paymentCheck === 'confirmed' && <p>Payment confirmed. Your tickets are below.</p>}
+          {(bookingsError || paymentCheck === 'waiting') && (
+            <button
+              type="button"
+              className="mt-2 font-semibold text-primary"
+              onClick={() => setReload((value) => value + 1)}
+            >
+              Refresh bookings
+            </button>
+          )}
+        </div>
+      )}
+
+      {sortedBookings.length > 0 ? (
+        <div className="relative z-10 flex flex-col lg:flex-row gap-8">
+          <div className="flex-1 space-y-4">
+            {sortedBookings.map((item, index) => {
+            const posterUrl = getTmdbImageUrl(item.show?.movie?.poster_path, 'w500');
+            const isPaid = item.isPaid;
+            const isExpired = !isPaid && (
+              item.status === 'expired'
+              || (item.holdExpiresAt && new Date(item.holdExpiresAt) <= new Date())
+            );
+
+            return (
+              <AnimatedCard key={item._id || index} index={index} staggerDelay={60} duration={500}>
+                {/* Booking card */}
+                <div className={`relative flex flex-row overflow-hidden rounded-2xl border
+                  transition-all duration-300 group min-h-[7rem] sm:h-32
+                  ${isPaid
+                    ? 'border-green-500/20 hover:border-green-500/40'
+                    : 'border-primary/20 hover:border-primary/40'
+                  }`}
+                >
+                  {/* Blurred poster background */}
+                  {posterUrl && (
+                    <>
+                      <img
+                        src={posterUrl} alt="" aria-hidden="true"
+                        className="absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+2rem)] object-cover"
+                        style={{ filter: 'blur(20px) brightness(0.35) saturate(1.5)' }}
+                      />
+                      <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/30" />
+                    </>
+                  )}
+
+                  <div className="relative z-10 flex flex-row w-full h-full">
+                    {/* Poster */}
+                    <div className="relative w-18 sm:w-22 shrink-0 overflow-hidden">
+                      <img
+                        src={posterUrl}
+                        alt={item.show?.movie?.title || ''}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 shadow-xl"
+                      />
+                      {/* Status badge */}
+                      <div className="absolute top-2 left-2">
+                        {isPaid ? (
+                          <span className="px-1.5 py-0.5 bg-black/60 border border-green-500/50
+                            rounded-md text-green-400 text-[9px] font-bold uppercase backdrop-blur-sm">
+                            ✓ Paid
+                          </span>
+                        ) : isExpired ? (
+                          <span className="px-1.5 py-0.5 bg-black/60 border border-gray-500/50
+                            rounded-md text-gray-400 text-[9px] font-bold uppercase backdrop-blur-sm">
+                            Expired
+                          </span>
+                        ) : (
+                          <span className="px-1.5 py-0.5 bg-black/60 border border-orange-500/50
+                            rounded-md text-orange-400 text-[9px] font-bold uppercase backdrop-blur-sm">
+                            Pending
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Phones stack the info over a date-and-actions row, so the
+                        title gets the card's full width instead of ~90px. */}
+                    <div className="flex-1 min-w-0 flex flex-col sm:flex-row">
+                    {/* Booking info */}
+                    <div className="flex-1 flex flex-col justify-center px-3 sm:px-4 pt-2.5 pb-1.5 sm:py-3 min-w-0">
+                      <h3 className="text-sm sm:text-base font-bold text-white truncate mb-1 sm:mb-2 leading-tight">
+                        {item.show?.movie?.title || 'Unknown Movie'}
+                      </h3>
+                      <div className="flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-0.5 sm:gap-y-1 text-[11px] sm:text-xs text-gray-300">
+                        <div className="flex items-center gap-1">
+                          <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" />
+                          <span>{timeFormat(item.show?.movie?.runtime)}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" />
+                          <span className="truncate max-w-[80px] sm:max-w-[120px]">{item.show?.hall || 'N/A'}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Ticket className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" />
+                          <span>{item.bookedSeats?.length || 0} seat{(item.bookedSeats?.length || 0) !== 1 ? 's' : ''}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <CreditCard className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" />
+                          <span className="font-semibold text-white">{formatPrice(item.amount, currency)}</span>
+                        </div>
+                      </div>
+                      {/* Seat chips */}
+                      <div className="flex items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 flex-wrap">
+                        {(item.bookedSeats || []).slice(0, 6).map(seat => (
+                          <span key={seat}
+                            className="px-1.5 sm:px-2 py-0.5 bg-primary/20 text-white text-[10px] font-bold rounded border border-primary/30">
+                            {seat}
+                          </span>
+                        ))}
+                        {(item.bookedSeats?.length || 0) > 6 && (
+                          <span className="text-[9px] sm:text-[10px] text-gray-400">+{item.bookedSeats.length - 6}</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Date and actions */}
+                    <div className="relative sm:w-40 shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2 px-3 pb-2.5 sm:p-3">
+                      <p className="text-[11px] sm:text-[10px] text-gray-300 sm:text-right leading-tight">
+                        {item.show?.showDateTime ? dateFormat(item.show.showDateTime) : 'Date N/A'}
+                      </p>
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        {!isPaid && !checkoutIds.has(item._id) && (
+                          <>
+                            {!isExpired && (
+                              <button
+                                onClick={() => handlePayNow(item)}
+                                className="min-h-9 px-2.5 sm:px-3 py-1 sm:py-1.5 bg-gradient-to-r from-[#F84565] to-[#D63854]
+                                  hover:from-[#D63854] hover:to-[#F84565] text-white font-semibold rounded-lg
+                                  shadow-md shadow-[#F84565]/25 hover:shadow-[#F84565]/50
+                                  hover:scale-105 active:scale-95 transition-all duration-300 text-[10px] sm:text-[11px] whitespace-nowrap"
+                              >
+                                Pay Now
+                              </button>
+                            )}
+                            <button
+                              onClick={() => handleDelete(item._id)}
+                              className="grid h-9 w-9 place-items-center bg-black/40 hover:bg-red-500/20 text-gray-400 hover:text-red-500 rounded-lg border border-white/5 hover:border-red-500/30 transition-colors duration-300 tap-press"
+                              title="Delete booking"
+                              aria-label="Delete booking"
+                            >
+                              <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedCard>
+            );
+          })}
+          </div>
+
+          {/* Right Sidebar - Total Invoice */}
+          {unpaidBookings.length > 0 && (
+            <div className="w-full lg:w-[350px] shrink-0">
+              <div className="lg:sticky lg:top-30 bg-[#1a1a1a]/95 lg:bg-[#1a1a1a]/80 lg:backdrop-blur-xl border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                <h3 className="text-xl font-bold text-white mb-4">Order Summary</h3>
+                
+                <div className="space-y-3 mb-6 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
+                  {unpaidBookings.map(b => (
+                    <div key={b._id} className="flex justify-between items-center text-sm">
+                      <span className="text-gray-300 truncate pr-4">{b.show?.movie?.title || 'Unknown'} (x{b.bookedSeats?.length || 1})</span>
+                      <span className="text-white font-medium whitespace-nowrap">{formatPrice(b.amount, currency)}</span>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="border-t border-white/10 pt-4 mb-6">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-gray-400">Subtotal</span>
+                    <span className="text-white font-semibold">{formatPrice(totalAmount, currency)}</span>
+                  </div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="text-gray-400">Fees & Taxes</span>
+                    <span className="text-green-400 font-medium">Included</span>
+                  </div>
+                  <div className="flex justify-between items-end">
+                    <span className="text-lg font-bold text-white">Total</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(totalAmount, currency)}</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={handlePayAll}
+                  className="w-full py-3.5 bg-gradient-to-r from-primary to-purple-600 
+                    hover:from-purple-600 hover:to-primary text-white font-bold rounded-xl
+                    shadow-lg shadow-primary/25 hover:shadow-primary/40 
+                    transition-all duration-300 hover:-translate-y-1 active:translate-y-0"
+                >
+                  Pay All Now ({unpaidBookings.length})
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : !bookingsError && !checkoutIds.size && (
+        <div className='relative z-10 mt-20 text-center'>
+          <div className="inline-flex flex-col items-center gap-4">
+            <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+              <Ticket className="w-10 h-10 text-gray-600" />
+            </div>
+            <p className='text-gray-400 text-xl'>You haven't booked any movies yet.</p>
+            <p className="text-gray-400 text-sm">Browse movies and book your first ticket!</p>
+          </div>
+        </div>
+      )}
+
+      {/* Suggestions */}
+      {suggestions.length > 0 && (
+        <div className="relative z-10 mt-20">
+          <p className='text-2xl md:text-3xl font-bold text-white mb-6'>You May Also Like</p>
+          <MovieGrid
+            movies={suggestions}
+            columns="grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            animated={true}
+            staggerDelay={100}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MyBookings;

@@ -1,0 +1,41 @@
+# --- System files ---
+.DS_Store
+Thumbs.db
+*.sw?
+
+# --- Dependencies ---
+node_modules/
+
+# --- Environment / secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- Build and test output ---
+dist/
+dist-ssr/
+build/
+coverage/
+**/test-results/
+**/playwright-report/
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+
+# --- Editors ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- Local AI assistant workspaces and personal notes (kept on disk, not published) ---
+.agents/
+.claude/
+.codex/
+skills/
+AGENTS.md
+**/AGENTS.md
+CLAUDE.md
+PROJECT.md
+deloy/
