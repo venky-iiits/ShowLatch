@@ -1,4 +1,4 @@
-import { DEMO_MOVIE_IDS } from './demoCatalog.js';
+import { ALL_DEMO_MOVIE_IDS } from './demoCatalog.js';
 import { createHash, randomInt } from 'node:crypto';
 import HeroRotation from '../models/HeroRotation.js';
 import Movie from '../models/Movie.js';
@@ -155,12 +155,12 @@ const addUniqueMovie = (movies, movie) => {
 
 const loadAvailablePosterMovies = async () => {
     const [activeShows, recentMovies] = await Promise.all([
-        Show.find({ showDateTime: { $gte: new Date() }, movie: { $nin: DEMO_MOVIE_IDS } })
+        Show.find({ showDateTime: { $gte: new Date() }, movie: { $nin: ALL_DEMO_MOVIE_IDS } })
             .populate({ path: 'movie', select: MOVIE_SELECT })
             .sort({ showDateTime: 1 })
             .limit(HERO_POOL_LIMIT)
             .lean(),
-        Movie.find({ _id: { $nin: DEMO_MOVIE_IDS } })
+        Movie.find({ _id: { $nin: ALL_DEMO_MOVIE_IDS } })
             .select(MOVIE_SELECT)
             .sort({ updatedAt: -1, _id: 1 })
             .limit(HERO_POOL_LIMIT)
@@ -212,7 +212,7 @@ export const selectHeroMovies = (pool = [], { lastShownAt = new Map() } = {}) =>
  */
 export const loadHeroPool = async ({ now = new Date() } = {}) => {
     const movies = await Movie.find({
-        _id: { $nin: DEMO_MOVIE_IDS },
+        _id: { $nin: ALL_DEMO_MOVIE_IDS },
         adult: { $ne: true },
         // Released by today: an upcoming title cannot be watched yet.
         release_date: { $gte: '1900-01-01', $lte: getHeroPosterDateKey(now) },

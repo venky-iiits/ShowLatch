@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     SHOWTIME_TIME_ZONE,
+    INDIA_SHOWTIME_TIME_ZONE,
     getShowtimeDateKey,
+    getIndiaShowtimeDateKey,
     groupPersistedShowtimes,
     parseCinemaShowDateTime,
+    parseIndiaCinemaShowDateTime,
 } from '../services/showtimeService.js';
 
 test('admin show input is interpreted in the Vietnam cinema timezone', () => {
@@ -48,5 +51,22 @@ test('persisted shows are sorted and grouped by their Vietnam calendar date', ()
             isVirtual: false,
         },
     ]);
+});
+
+test('demo showtimes use India local time without changing the Vietnam cinema timezone', () => {
+    assert.equal(SHOWTIME_TIME_ZONE, 'Asia/Ho_Chi_Minh');
+    assert.equal(INDIA_SHOWTIME_TIME_ZONE, 'Asia/Kolkata');
+    assert.equal(parseIndiaCinemaShowDateTime('2026-12-10', '16:20').toISOString(), '2026-12-10T10:50:00.000Z');
+    assert.equal(getIndiaShowtimeDateKey('2026-12-10T10:50:00.000Z'), '2026-12-10');
+
+    const grouped = groupPersistedShowtimes([{
+        _id: 'demo-show',
+        showDateTime: '2026-12-10T10:50:00.000Z',
+        showPrice: 240,
+        hall: 'Hall 1',
+        source: 'local-demo',
+    }]);
+
+    assert.deepEqual(Object.keys(grouped), ['2026-12-10']);
 });
 

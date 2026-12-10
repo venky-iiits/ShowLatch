@@ -84,9 +84,18 @@ const MovieCard = ({ movie, ctaLabel = 'Book tickets' }) => {
   // Unreleased titles have no votes yet; a "0.0" badge reads as a terrible score.
   const rating = Number.isFinite(ratingValue) && ratingValue > 0 ? ratingValue.toFixed(1) : '';
 
-  const imageSrc = getTmdbImageUrl(movie.poster_path || movie.backdrop_path || movie.poster, 'w500');
-  const showPosterFallback = !imageSrc || hasImageError;
   const title = movie.title || movie.name || 'Untitled';
+  const demoGenre = movie.genres?.[0]?.name || 'Now showing';
+  const demoPosterTone = {
+    Adventure: '#1b5968',
+    Comedy: '#70405f',
+    Action: '#76412f',
+  }[demoGenre] || '#433659';
+  const hasExternalPoster = Boolean(movie.externalBookingUrl);
+  const imageSrc = hasExternalPoster
+    ? ''
+    : getTmdbImageUrl(movie.poster_path || movie.backdrop_path || movie.poster, 'w500');
+  const showPosterFallback = hasExternalPoster || !imageSrc || hasImageError;
 
   return (
     <article
@@ -103,9 +112,15 @@ const MovieCard = ({ movie, ctaLabel = 'Book tickets' }) => {
         aria-label={`View details for ${title}`}
       >
         {showPosterFallback ? (
-          <span className="movie-card__fallback" role="img" aria-label={`No poster available for ${title}`}>
+          <span
+            className="movie-card__fallback"
+            role="img"
+            aria-label={hasExternalPoster ? `Poster preview for ${title}; open details for the official listing` : `No poster available for ${title}`}
+            style={hasExternalPoster ? { '--movie-card-fallback-accent': demoPosterTone } : undefined}
+          >
             <Film aria-hidden="true" />
             <span>{title}</span>
+            {hasExternalPoster && <small>{demoGenre} · Official poster on BookMyShow</small>}
           </span>
         ) : (
           <img

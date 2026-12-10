@@ -5,7 +5,7 @@ import {
   fetchMovieShowtimes,
   fetchSimilarMovies,
 } from '../services/tmdb';
-import { StarIcon, Heart, PlayCircleIcon, RefreshCw } from 'lucide-react'
+import { StarIcon, Heart, PlayCircleIcon, RefreshCw, ExternalLink } from 'lucide-react'
 import timeFormat from '../lib/timeFormat'
 import { isDemoMovieId, LOCAL_DEMO_MODE } from '../services/demoCatalog.js';
 import MovieGrid from '../components/MovieGrid';
@@ -321,6 +321,25 @@ const MovieDetails = () => {
         />
 
       </div>
+
+      {demoMovie && show?.externalBookingUrl && (
+        <section className="relative z-10 mx-6 mt-5 rounded-lg border border-white/10 bg-white/5 px-5 py-4 md:mx-6 lg:mx-40">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-3xl text-sm leading-6 text-white/70">
+              ShowLatch times and seats are for demo checkout. Check BookMyShow for current Hyderabad cinema listings and availability.
+            </p>
+            <a
+              href={show.externalBookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-primary/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/15"
+            >
+              Poster & live times on BookMyShow
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      )}
 
       {!demoMovie && <MovieTrailerModal
         movie={show}

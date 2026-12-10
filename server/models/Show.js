@@ -9,7 +9,7 @@ const showSchema = new mongoose.Schema(
         occupiedSeats: { type: Object, default: {} },
         source: {
             type: String,
-            enum: ['manual', 'tmdb-now-playing'],
+            enum: ['manual', 'tmdb-now-playing', 'local-demo'],
             default: 'manual',
             index: true,
         },

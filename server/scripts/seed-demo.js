@@ -4,12 +4,29 @@ import connectDB from '../configs/db.js';
 import Movie from '../models/Movie.js';
 import Show from '../models/Show.js';
 import { DEMO_MOVIES } from '../services/demoCatalog.js';
-import { getScheduleDateKeys, HALLS, normalizeShowPrice } from '../services/nowPlayingShowSyncService.js';
+import { HALLS, normalizeShowPrice } from '../services/nowPlayingShowSyncService.js';
 import { isMongoDuplicateKey } from '../services/seatService.js';
-import { parseCinemaShowDateTime } from '../services/showtimeService.js';
+import { getIndiaShowtimeDateKey, parseIndiaCinemaShowDateTime } from '../services/showtimeService.js';
 
 const PLACEHOLDER = '/demo-art/poster.png';
-const SHOWTIMES = ['15:00', '19:00'];
+// Snapshot of BookMyShow's Hyderabad listings checked on 10 Dec 2026.
+// Repeated future slots are local demo inventory; the external link is the
+// source of truth for live cinema schedules and seat availability.
+const MOVIE_SHOWTIMES = [
+    { movieId: 'local-demo-vrushakarma', hall: HALLS[0], times: ['16:20', '19:35', '22:55'] },
+    { movieId: 'local-demo-alias-rukmini', hall: HALLS[1], times: ['16:45', '19:40', '23:10'] },
+    { movieId: 'local-demo-maatrubhumi', hall: HALLS[2], times: ['16:20', '19:55', '22:35'] },
+];
+
+const getIndiaScheduleDateKeys = (now, days) => {
+    const today = getIndiaShowtimeDateKey(now);
+    const date = new Date(`${today}T00:00:00.000Z`);
+    return Array.from({ length: days }, (_, index) => {
+        const current = new Date(date);
+        current.setUTCDate(current.getUTCDate() + index);
+        return current.toISOString().slice(0, 10);
+    });
+};
 
 const insertIfMissing = async (model, identity, fields, now) => {
     try {
@@ -30,29 +47,36 @@ async function main() {
         await Show.init();
 
         const now = new Date();
-        const dates = getScheduleDateKeys({ now, days: 3, startOffset: 1 }).map(({ dateKey }) => dateKey);
+        const dates = getIndiaScheduleDateKeys(now, 3);
         const showPrice = normalizeShowPrice();
         let moviesInserted = 0;
         let showtimesInserted = 0;
 
-        for (const [index, movie] of DEMO_MOVIES.entries()) {
+        for (const movie of DEMO_MOVIES) {
             moviesInserted += await insertIfMissing(Movie, { _id: movie._id }, {
                 ...movie,
                 poster_path: PLACEHOLDER,
                 backdrop_path: PLACEHOLDER,
-                original_language: 'en',
                 casts: [],
                 vote_average: 0,
             }, now);
 
+            const movieSchedule = MOVIE_SHOWTIMES.find(({ movieId }) => movieId === movie._id);
             for (const date of dates) {
-                for (const time of SHOWTIMES) {
+                for (const time of movieSchedule.times) {
                     const identity = {
                         movie: movie._id,
-                        showDateTime: parseCinemaShowDateTime(date, time),
-                        hall: HALLS[index],
+                        showDateTime: parseIndiaCinemaShowDateTime(date, time),
+                        hall: movieSchedule.hall,
                     };
-                    showtimesInserted += await insertIfMissing(Show, identity, { showPrice }, now);
+                    if (identity.showDateTime <= now) continue;
+                    showtimesInserted += await insertIfMissing(Show, identity, {
+                        showPrice,
+                        source: 'local-demo',
+                        region: 'IN',
+                        bookingOpen: true,
+                        scheduleStatus: 'scheduled',
+                    }, now);
                 }
             }
         }

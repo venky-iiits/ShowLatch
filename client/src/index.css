@@ -363,6 +363,8 @@ body {
 
 .movie-card__fallback > svg { width: 2.5rem; height: 2.5rem; color: rgba(248,69,101,0.78); }
 .movie-card__fallback > span { display: -webkit-box; overflow: hidden; font-size: 0.78rem; font-weight: 700; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.movie-card__fallback[style] { background: radial-gradient(ellipse at 50% 24%, color-mix(in srgb, var(--movie-card-fallback-accent) 74%, transparent), transparent 54%), linear-gradient(145deg, #171b27, #08090d); }
+.movie-card__fallback > small { color: rgba(255,255,255,0.56); font-size: 0.62rem; line-height: 1.35; }
 
 .movie-card__scrim {
   position: absolute;
