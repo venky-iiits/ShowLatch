@@ -5,8 +5,8 @@ import { BrowserRouter } from 'react-router-dom'
 import { ClerkProvider } from '@clerk/react'
 import { AppProvider } from "./context/AppContext.jsx";
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
-const CLERK_PROXY_URL = import.meta.env.VITE_CLERK_PROXY_URL
-  || (import.meta.env.PROD ? '/__clerk' : undefined)
+const CLERK_PROXY_URL = import.meta.env.VITE_CLERK_PROXY_URL?.trim()
+  || (import.meta.env.PROD && PUBLISHABLE_KEY?.startsWith('pk_live_') ? '/__clerk' : undefined)
 
 const clerkConfigError = !PUBLISHABLE_KEY
   ? 'Missing VITE_CLERK_PUBLISHABLE_KEY.'
