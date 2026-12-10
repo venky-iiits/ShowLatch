@@ -94,7 +94,7 @@ const Footer = () => {
             </div>
 
             <p className="pt-4 text-center text-xs md:text-sm pb-5 text-gray-400">
-                Copyright 2026 © <a href="https://github.com/HoangDuc1003" className="hover:text-white transition-colors">Hoang Duc</a>. All Rights Reserved.
+                Copyright 2026 © <a href="https://github.com/venky-iiits" className="hover:text-white transition-colors">Nagavenkatesh</a>. All Rights Reserved.
             </p>
         </footer>
   )
