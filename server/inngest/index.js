@@ -1,3 +1,4 @@
+import { syncClerkUser } from '../services/clerkUserService.js';
 import { Inngest } from 'inngest';
 import connectDB from '../configs/db.js';
 import User from '../models/User.js';
@@ -115,17 +116,8 @@ try {
         async ({ event }) => {
             await connectDB();
 
-            const { id, first_name, last_name, email_addresses, image_url } = event.data;
-
-            const userData = {
-                _id: id,
-                email: email_addresses?.[0]?.email_address || '',
-                name: `${first_name || ''} ${last_name || ''}`.trim() || 'User',
-                image: image_url || ''
-            };
-
-            await User.create(userData);
-            return { success: true, userId: id };
+            await syncClerkUser(event.data);
+            return { success: true, userId: event.data.id };
         }
     );
 
@@ -153,16 +145,8 @@ try {
         async ({ event }) => {
             await connectDB();
 
-            const { id, first_name, last_name, email_addresses, image_url } = event.data;
-
-            const userData = {
-                email: email_addresses?.[0]?.email_address || '',
-                name: `${first_name || ''} ${last_name || ''}`.trim() || 'User',
-                image: image_url || ''
-            };
-
-            await User.findByIdAndUpdate(id, userData);
-            return { success: true, userId: id };
+            await syncClerkUser(event.data);
+            return { success: true, userId: event.data.id };
         }
     );
 

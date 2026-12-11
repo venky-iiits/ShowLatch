@@ -7,6 +7,7 @@ import {
     getProfiles,
     getUserBookings,
     syncAvatar,
+    syncSignedInUser,
     updateFavorite,
     updateProfile,
 } from '../controllers/userController.js';
@@ -20,6 +21,7 @@ userRouter.get('/profiles', requireAuth(), getProfiles)
 userRouter.post('/profiles', requireAuth(), createProfile)
 userRouter.patch('/profiles/:profileId', requireAuth(), updateProfile)
 userRouter.delete('/profiles/:profileId', requireAuth(), deleteProfile)
+userRouter.post('/sync', requireAuth(), syncSignedInUser)
 userRouter.post('/sync-avatar', requireAuth(), syncAvatar)
 
 export default userRouter;

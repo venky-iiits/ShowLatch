@@ -37,7 +37,7 @@ const Dashboard = () => {
       icon: PlaySquareIcon
     },
     {
-      title: "Total User",
+      title: "Registered Users",
       value: dashboardData.totalUser || "0",
       icon: UserIcon
     },
@@ -93,6 +93,14 @@ const Dashboard = () => {
           ))}
         </div>
       </div>
+      <section className="relative mt-8">
+        <h2 className="text-2xl font-semibold">Registered users</h2>
+        {dashboardData.users?.length ? (
+          <ul className="mt-3 space-y-1">
+            {dashboardData.users.map(account => <li key={account._id}>{account.name}</li>)}
+          </ul>
+        ) : <p className="mt-2 text-gray-400">No registered users to display.</p>}
+      </section>
       <p className='relative text-2xl md:text-3xl lg:text-4xl font-bold text-white mt-8 '>
         Active Shows
       </p>

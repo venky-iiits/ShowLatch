@@ -33,7 +33,7 @@ export const getDashboardData = async (_req, res) => {
     try {
         // Totals are aggregated in MongoDB; loading every paid booking only to
         // count and sum it grows unbounded with revenue.
-        const [[totals], activeShows, totalUser] = await Promise.all([
+        const [[totals], activeShows, totalUser, users] = await Promise.all([
             Booking.aggregate([
                 { $match: { isPaid: true } },
                 { $group: { _id: null, totalBookings: { $sum: 1 }, totalRevenue: { $sum: '$amount' } } },
@@ -44,6 +44,7 @@ export const getDashboardData = async (_req, res) => {
                 .limit(ADMIN_LIST_LIMIT)
                 .lean(),
             User.countDocuments(),
+            User.find({}, 'name').sort({ name: 1, _id: 1 }).limit(ADMIN_LIST_LIMIT).lean(),
         ]);
         return res.json({
             success: true,
@@ -52,6 +53,7 @@ export const getDashboardData = async (_req, res) => {
                 totalRevenue: totals?.totalRevenue || 0,
                 activeShows: activeShows.filter((show) => show.movie),
                 totalUser,
+                users,
             },
         });
     } catch (error) {

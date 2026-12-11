@@ -1,3 +1,4 @@
+import { syncClerkUser } from '../services/clerkUserService.js';
 import { clerkClient } from "@clerk/express";
 import Movies from "../models/Movie.js";
 import {
@@ -24,6 +25,16 @@ const requireUserId = (req) => {
     const { userId } = req.auth();
     if (!userId) throw new ProfileValidationError('Not authorized.', 401);
     return userId;
+};
+
+export const syncSignedInUser = async (req, res) => {
+    try {
+        const user = await clerkClient.users.getUser(requireUserId(req));
+        await syncClerkUser(user);
+        return res.json({ success: true, isAdmin: user.privateMetadata?.role === 'admin' });
+    } catch (error) {
+        return failUserRequest(res, 'user-sync-failed', error, 'Unable to sync user.', error.status === 401 ? 401 : 500);
+    }
 };
 
 const getDisplayName = (user) => (

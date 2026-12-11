@@ -97,12 +97,12 @@ export const AppProvider = ({ children }) => {
 
   const userId = user?.id ?? null;
 
-  // Only checks admin status; redirects are the route guard's job.
+  // Mirror the authenticated Clerk user and read their current role at sign-in.
   const fetchIsAdmin = useCallback(async () => {
     if (!userId) return;
     let isAdmin = false;
     try {
-      const { data } = await api.get('/api/admin/is-admin');
+      const { data } = await api.post('/api/user/sync');
       isAdmin = data?.isAdmin === true;
     } catch {
       // A 401/403 is the expected answer for non-admins and is logged by the interceptor.
