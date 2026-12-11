@@ -11,7 +11,7 @@ const ListBookings = () => {
   // Wide table/poster row: a swipe at either end must not go back/forward in history.
   const guardScroller = useEdgeSwipeGuard();
   const {axios,getToken,user} = useAppContext();
-  const currency = import.meta.env.VITE_CURRENCY
+  const currency = import.meta.env.VITE_CURRENCY || "$"
   const [bookings, setBookings] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 

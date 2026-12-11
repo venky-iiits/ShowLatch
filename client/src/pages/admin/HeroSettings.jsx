@@ -1,3 +1,4 @@
+import { LOCAL_DEMO_MODE } from '../../services/demoCatalog';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownIcon,
@@ -212,9 +213,9 @@ const HeroSettings = () => {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div>
               <p className="text-sm uppercase tracking-widest text-gray-400">Home page Hero</p>
-              <h2 className="mt-1 text-lg font-semibold">Five newest movies, new every 12 hours</h2>
+              <h2 className="mt-1 text-lg font-semibold">{LOCAL_DEMO_MODE ? 'Featured catalog movies' : 'Five newest movies, new every 12 hours'}</h2>
               <p className="mt-1 text-sm text-gray-300">
-                Auto mode shows the five newest movies that have not been on the Hero in the last 30 days, and moves on to the next five at 00:00 and 12:00 Vietnam time. Manual mode pins your five posters in this exact order.
+                {LOCAL_DEMO_MODE ? 'Auto shows the five latest catalog releases. Manual pins five posters in your chosen order.' : 'Auto mode shows the five newest movies that have not been on the Hero in the last 30 days, and moves on to the next five at 00:00 and 12:00 Vietnam time. Manual mode pins your five posters in this exact order.'}
               </p>
               {(nextRefreshLabel || heroMeta?.rotationKey || heroMeta?.dateKey) && (
                 <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs text-gray-400">
@@ -241,7 +242,7 @@ const HeroSettings = () => {
                   aria-pressed={mode === 'auto'}
                   className={`rounded-md px-4 py-2 text-sm transition-all duration-200 ${mode === 'auto' ? 'bg-primary-dull font-medium text-white shadow-md shadow-primary/30' : 'text-gray-300 hover:bg-white/10'}`}
                 >
-                  Auto 12h
+                  {LOCAL_DEMO_MODE ? 'Auto' : 'Auto 12h'}
                 </button>
                 <button
                   type="button"

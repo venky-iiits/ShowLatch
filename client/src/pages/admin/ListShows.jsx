@@ -10,7 +10,7 @@ import toast from 'react-hot-toast'
 const ListShows = () => {
   // Wide table/poster row: a swipe at either end must not go back/forward in history.
   const guardScroller = useEdgeSwipeGuard();
-  const currency = import.meta.env.VITE_CURRENCY
+  const currency = import.meta.env.VITE_CURRENCY || "$"
   const {axios,getToken,user} = useAppContext();
   const [shows, setShows] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -59,8 +59,8 @@ const ListShows = () => {
               <tr key={index} className='border-b border-primary/10 bg-primary/5 even:bg-primary/10'>
                   <td className='p-2 min-w-45 pl-5'>{show.movie.title}</td>
                   <td className='p-2'>{dateFormat(show.showDateTime)}</td>
-                  <td className='p-2'>{Object.keys(show.occupiedSeats).length}</td>
-                  <td className='p-2'>{currency}{Object.keys(show.occupiedSeats).length*show.showPrice}</td>
+                  <td className='p-2'>{show.paidBookings}</td>
+                  <td className='p-2'>{currency}{show.earnings}</td>
               </tr>
             ))}
           </tbody>

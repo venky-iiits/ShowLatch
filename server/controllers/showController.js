@@ -1,3 +1,4 @@
+import { getDemoHero } from '../services/demoHeroService.js';
 import Movie from '../models/Movie.js';
 import Show from '../models/Show.js';
 import { isLocalDemoMode } from '../configs/runtimeConfig.js';
@@ -19,7 +20,7 @@ import {
     normalizeTrailerMovieIds,
 } from '../services/tmdbTrailerService.js';
 import { calculateCurrentSlot, getPublicHomePayload } from '../services/catalogRefreshService.js';
-import { groupPersistedShowtimes, parseCinemaShowDateTime } from '../services/showtimeService.js';
+import { groupPersistedShowtimes, parseIndiaCinemaShowDateTime, parseCinemaShowDateTime } from '../services/showtimeService.js';
 import { requestIdFor } from '../middleware/requestContext.js';
 import { LockBusyError } from '../services/lockService.js';
 import { isScheduledMovie } from '../services/scheduleMovieService.js';
@@ -107,6 +108,10 @@ export const createGetHomeHeroHandler = ({
     etagMatches = matchesHeroEtag,
 } = {}) => async (req, res) => {
     try {
+        if (isLocalDemoMode()) {
+            const { settings, liveMovies } = await getDemoHero();
+            return res.set('Cache-Control', 'no-store').json({ success: true, settings, movies: liveMovies });
+        }
         const payload = await loadHero();
         const etag = makeEtag(payload);
         res.set('ETag', etag);
@@ -620,6 +625,10 @@ const fetchMovieFromTmdb = async (movieId) => {
 
 export const getNowPlayingMovies = async (req, res) => {
     try {
+        if (isLocalDemoMode()) {
+            const movies = await Movie.find({ catalog: 'telugu-2026' }).sort({ title: 1 }).lean();
+            return res.json({ success: true, movies: movies.map(movie => ({ ...movie, id: movie._id })) });
+        }
         const result = await rememberJson(redisKeys.nowPlayingMovies(), redisTtl.movies, async () => {
             const data = await fetchTmdbJson('/movie/now_playing');
             return data.results;
@@ -634,11 +643,15 @@ export const getNowPlayingMovies = async (req, res) => {
 export const addShow = async (req, res) => {
     try {
         const { movieId, showInput, showPrice } = req.body;
-        if (!movieId || !Array.isArray(showInput) || !Number.isFinite(Number(showPrice))) {
+        if (!movieId || !Array.isArray(showInput) || (!Number.isFinite(Number(showPrice)) || Number(showPrice) <= 0)) {
             return res.status(400).json({ success: false, message: 'Invalid show input.' });
         }
 
+        const demo = isLocalDemoMode();
         let movie = await Movie.findById(String(movieId));
+        if (demo && movie?.catalog !== 'telugu-2026') {
+            return res.status(404).json({ success: false, message: 'Demo movie not found.' });
+        }
         if (!movie) {
             const movieDetails = await fetchMovieFromTmdb(movieId);
             movie = await Movie.findOneAndUpdate(
@@ -653,9 +666,10 @@ export const addShow = async (req, res) => {
             for (const time of show.times || []) {
                 showsToCreate.push({
                     movie: String(movieId),
-                    showDateTime: parseCinemaShowDateTime(show.date, time),
+                    showDateTime: demo ? parseIndiaCinemaShowDateTime(show.date, time) : parseCinemaShowDateTime(show.date, time),
+                    ...(demo && { source: 'local-demo', region: 'IN' }),
                     showPrice: Number(showPrice),
-                    hall: show.hall || '',
+                    hall: show.hall || (demo ? 'Hall 1' : ''),
                     occupiedSeats: {},
                 });
             }
@@ -664,7 +678,12 @@ export const addShow = async (req, res) => {
         if (!showsToCreate.length) {
             return res.status(400).json({ success: false, message: 'At least one valid showtime is required.' });
         }
-        await Show.insertMany(showsToCreate, { ordered: false });
+        if (demo) {
+            if (showsToCreate.some(show => show.showDateTime <= new Date())) throw new RangeError('Choose a future showtime.');
+            await Show.db.transaction(session => Show.insertMany(showsToCreate, { session, ordered: true }));
+        } else {
+            await Show.insertMany(showsToCreate, { ordered: false });
+        }
         await invalidateMovieCatalog(String(movieId));
         return res.json({ success: true, message: 'Show added successfully.' });
     } catch (error) {

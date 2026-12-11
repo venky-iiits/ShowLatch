@@ -1,3 +1,5 @@
+import { isLocalDemoMode } from '../configs/runtimeConfig.js';
+import { getDemoHero, saveDemoHero, randomizeDemoHero } from '../services/demoHeroService.js';
 import { randomUUID } from 'node:crypto';
 import Booking from '../models/Booking.js';
 import Show from '../models/Show.js';
@@ -64,7 +66,15 @@ export const getAllShows = async (_req, res) => {
             .sort({ showDateTime: 1 })
             .limit(ADMIN_LIST_LIMIT)
             .lean();
-        return res.json({ success: true, shows: shows.filter((show) => show.movie) });
+        const totals = await Booking.aggregate([
+            { $match: { isPaid: true, show: { $in: shows.map(show => show._id) } } },
+            { $group: { _id: '$show', bookings: { $sum: 1 }, earnings: { $sum: '$amount' } } },
+        ]);
+        const byShow = new Map(totals.map(total => [String(total._id), total]));
+        return res.json({ success: true, shows: shows.filter(show => show.movie).map(show => ({
+            ...show, paidBookings: byShow.get(String(show._id))?.bookings || 0,
+            earnings: byShow.get(String(show._id))?.earnings || 0,
+        })) });
     } catch (error) {
         return failAdminRequest(res, 'admin-all-shows-failed', error, 'Unable to load shows.');
     }
@@ -95,7 +105,7 @@ export const getAllBookings = async (_req, res) => {
 
 export const getHeroSettings = async (_req, res) => {
     try {
-        const hero = await getAdminHomeHero();
+        const hero = isLocalDemoMode() ? await getDemoHero() : await getAdminHomeHero();
         return res.json({ success: true, hero });
     } catch (error) {
         const status = error.status || error.statusCode || 500;
@@ -124,6 +134,10 @@ const failHeroAction = (res, event, error, fallbackMessage) => {
 
 export const updateHeroSettings = async (req, res) => {
     try {
+        if (isLocalDemoMode()) {
+            const hero = await saveDemoHero(req.body || {});
+            return res.json({ success: true, settings: hero.settings, liveHero: { movies: hero.liveMovies } });
+        }
         const result = await updateHomeHero(req.body || {});
         return res.json({
             success: true,
@@ -139,10 +153,10 @@ export const updateHeroSettings = async (req, res) => {
 
 export const randomizeHeroAction = async (_req, res) => {
     try {
-        const hero = await randomizeHomeHero();
+        const hero = isLocalDemoMode() ? await randomizeDemoHero() : await randomizeHomeHero();
         return res.json({
             success: true,
-            message: 'Hero posters were reshuffled with a fresh daily seed.',
+            message: 'Hero posters were reshuffled.',
             hero,
         });
     } catch (error) {

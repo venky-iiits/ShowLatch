@@ -1,3 +1,5 @@
+import { getTmdbImageUrl } from '../../components/hero/heroImages';
+import { LOCAL_DEMO_MODE } from '../../services/demoCatalog';
 import React, { useState, useEffect } from 'react';
 import useEdgeSwipeGuard from '../../hooks/useEdgeSwipeGuard';
 import Loading from '../../components/Loading';
@@ -14,6 +16,8 @@ const AddShows = () => {
   const {axios,getToken} = useAppContext();
   const currency = import.meta.env.VITE_CURRENCY || "$";
   const [nowPlayingMovies, setNowPlayingMovies] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState('');
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [dateTimeSelection, setDateTimeSelection] = useState({}); 
   const [dateTimeInput, setDateTimeInput] = useState("");
@@ -21,6 +25,8 @@ const AddShows = () => {
   const [addShow,setAddShow] = useState(false);
 
   const fetchNowPlayingMovies = async () => {
+    setCatalogLoading(true);
+    setCatalogError('');
     try{
       const { data } = await axios.get('/api/show/now-playing', {
         headers: { Authorization: `Bearer ${await getToken()}` }
@@ -29,7 +35,9 @@ const AddShows = () => {
         setNowPlayingMovies(data.movies);
       }
     }catch(error){
-      console.log("Error fetching movies:",error)
+      setCatalogError(error.response?.data?.message || "Could not load the movie catalog.");
+    } finally {
+      setCatalogLoading(false);
     }
   };
 
@@ -82,7 +90,7 @@ const AddShows = () => {
   const handleSubmit = async() => {
     try {
       setAddShow(true)
-      if (!selectedMovie || !showPrice || Object.keys(dateTimeSelection).length === 0) {
+      if (!selectedMovie || Number(showPrice) <= 0 || Object.keys(dateTimeSelection).length === 0) {
         toast.error("Please fill in movie, price and at least 1 showtime!");
         setAddShow(false)
         return;
@@ -109,12 +117,14 @@ const AddShows = () => {
       }
     } catch (error) {
       console.error("Submission error: ",error);
-      toast.error("Error adding show. Please try again.");
+      toast.error(error.response?.data?.message || "Error adding show. Please try again.");
     }
     setAddShow(false)
   };
 
-  return nowPlayingMovies.length > 0 ? (
+  if (catalogLoading) return <Loading />;
+  if (!nowPlayingMovies.length) return <div role="status"><p>{catalogError || 'No movies in the catalog.'}</p><button onClick={fetchNowPlayingMovies}>Reload catalog</button></div>;
+  return (
     <>
       <Title text1="Add " text2="Show" />
       <div className='relative flex flex-wrap gap-4 '>
@@ -122,7 +132,7 @@ const AddShows = () => {
         <BlurCircle top="200px" right='0'/>
         <BlurCircle top="500px" left='0'/>
         <BlurCircle bottom="0" right='0'/>
-      <p className='text-lg font-medium'>Now Playing Movies</p>
+      <p className='text-lg font-medium'>{LOCAL_DEMO_MODE ? 'ShowLatch catalog' : 'Now Playing Movies'}</p>
       </div>
       {/* Movie list */}
       <div ref={guardScroller} className='overflow-x-auto pb-4'>
@@ -134,18 +144,19 @@ const AddShows = () => {
                 className={`relative max-w-35 cursor-pointer transition duration-300 rounded-lg overflow-hidden border-2
                     ${selectedMovie?.id === movie.id ? 'border-primary' : 'border-transparent group-hover:not-hover:opacity-40 hover:-translate-y-1'}`}
             >
+              <p className='text-sm p-1'>{movie.title}</p>
               <div className='relative'>
                <img 
-                  src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} 
+                  src={getTmdbImageUrl(movie.poster_path, 'w500') || '/demo-art/poster.png'}
                   alt={movie.title} 
                   className='w-full object-cover brightness-90' 
                 />
                 <div className='text-sm flex items-center justify-between p-2 bg-black/70 w-full absolute left-0 bottom-0'>
                   <p className='flex items-center gap-1 text-gray-400'>
                     <StarIcon className="w-4 h-4 text-primary fill-primary" />
-                    {movie.vote_average.toFixed(1)}
+                    {Number(movie.vote_average || 0).toFixed(1)}
                   </p>
-                  <p className='text-gray-300 '>{kConverter(movie.vote_count)} Votes</p>
+                  <p className='text-gray-300 '>{kConverter(movie.vote_count || 0)} Votes</p>
                 </div>
               </div>
             </div>
@@ -174,7 +185,7 @@ const AddShows = () => {
 
                 {/* Date/time input */}
                 <div className='flex-1'>
-                    <label className='block text-sm font-medium text-gray-300 mb-2'>Select Date & Time</label>
+                    <label className='block text-sm font-medium text-gray-300 mb-2'>Select Date & Time {LOCAL_DEMO_MODE && '(India time)'} </label>
                     <div className='flex items-center gap-3'>
                         <input 
                             type="datetime-local" 
@@ -229,7 +240,7 @@ const AddShows = () => {
             </div>
         </div>
     </>
-  ) : <Loading />;
+  );
 }
 
 export default AddShows;

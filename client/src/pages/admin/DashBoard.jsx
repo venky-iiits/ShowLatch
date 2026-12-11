@@ -1,3 +1,4 @@
+import { getTmdbImageUrl } from '../../components/hero/heroImages';
 import { ChartLineIcon, CircleDollarSignIcon, PlaySquareIcon, StarIcon, UserIcon } from 'lucide-react';
 import React, { useEffect, useState } from 'react'
 import Loading from '../../components/Loading';
@@ -73,7 +74,7 @@ const Dashboard = () => {
 
   return !loading ? (
     <>
-      <Title text1="Admin " text2="DashBoard" />
+      <Title text1="Admin " text2="Dashboard" />
       <div className='relative flex flex-wrap gap-4 mt-6'>
         <BlurCircle top="-100px" left='0' />
         <BlurCircle top="200px" right='0' />
@@ -97,10 +98,10 @@ const Dashboard = () => {
       </p>
       <div className='relative flex flex-wrap gap-6 mt-4 max-w-5xl'>
         {dashboardData.activeShows && dashboardData.activeShows.filter(s => s.movie).map((show) => (
-          <div key={show.id} className="w-55 rounded-lg overflow-hidden h-full pb-3 bg-primary/10 border border-primary/20 
+          <div key={show._id} className="w-55 rounded-lg overflow-hidden h-full pb-3 bg-primary/10 border border-primary/20
           hover:-translate-y-1 transition duration-300">
             <img
-              src={`https://image.tmdb.org/t/p/w500${show.movie.poster_path}`}
+              src={getTmdbImageUrl(show.movie.poster_path, 'w500') || '/demo-art/poster.png'}
               alt=""
               className='h-60 w-full object-cover' />
             <p className='font-medium p-2 truncate'>{show.movie.title}</p>

@@ -141,7 +141,7 @@ const loadHomeHeroFromServer = async (signal) => {
     const response = await fetchWithTimeout(
         buildApiUrl('/api/show/hero'),
         { signal, headers },
-        HERO_API_TIMEOUT_MS,
+        LOCAL_DEMO_MODE ? 60_000 : HERO_API_TIMEOUT_MS,
     );
     if (response.status === 304 && lastHeroResponse) return lastHeroResponse;
     if (!response.ok) throw new HttpError(response);
@@ -201,7 +201,6 @@ const releaseHeroConsumer = (request, consumer) => {
 };
 
 export const fetchHomeHero = ({ signal } = {}) => {
-    if (LOCAL_DEMO_MODE) return fetchDemoMovies({ signal }).then(movies => normalizeHeroResponse({ movies }));
     const request = getSharedHeroRequest();
     const consumer = {};
     request.consumers.add(consumer);
