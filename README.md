@@ -2,7 +2,7 @@
 
 ShowLatch is a cinema ticket booking app with movie discovery, showtimes, and an interactive seat map. Clerk handles sign-in, MongoDB holds seats during checkout, and Stripe confirms payments through a verified webhook. Paid tickets appear in **My Bookings**.
 
-The local demo catalog features **Vrushakarma**, **Alias Rukmini**, and **MaatruBhumi: May War Rest in Peace**, based on Hyderabad cinema listings checked on 10 December 2026. The film details link to BookMyShow for current posters, showtimes, and seat availability. ShowLatch's own dates, seat map, and checkout are demo inventory for testing; they do not reserve seats at those cinemas.
+In local demo mode, the homepage, movie pages, trailer previews, and title search use the 40-film Telugu catalog stored in MongoDB. Sample Hyderabad showtimes are available for Vrushakarma and Alias Rukmini.
 
 ## Hosted demo
 
@@ -12,7 +12,7 @@ The local demo catalog features **Vrushakarma**, **Alias Rukmini**, and **Maatru
 ## Features
 
 - **Movie discovery** with Now Showing, upcoming releases, search, trailers, and favorites in TMDB mode.
-- **Local demo catalog** with current Hyderabad films, sample showtimes, an interactive seat map, and links to current cinema listings.
+- **Local demo catalog** with movie posters, YouTube previews, and searchable Telugu titles.
 - **Seat selection** with availability updates and seat prices shown before checkout.
 - **Booking history** with ticket details and payment status.
 - **Admin dashboard** for showtime management, bookings, and homepage settings.
@@ -68,7 +68,7 @@ npm --prefix client run dev
 
 Open [ShowLatch](http://localhost:5173). Pick a film, date, hall, and showtime to open the seat map. The [API readiness endpoint](http://localhost:3000/api/health/ready) reports whether the server can reach its configured dependencies.
 
-The seed adds three sample showtimes per movie for the next three dates in India time, using the existing seat layout and price. The sample times were taken from Hyderabad listings checked on 10 December 2026 and are repeated for the demo dates. They are not live cinema availability. Use each movie's BookMyShow link for current schedules and posters. Rerunning the seed inserts only missing demo records and leaves existing shows, seat holds, and bookings untouched.
+The seed imports the catalog from `server/scripts/data/telugu-2026.json` and updates its curated media fields. For the two scheduled films it adds missing future demo slots over three India calendar dates using the existing hall layout and pricing. ShowLatch seats are local test inventory. Rerunning the seed preserves existing shows, holds, and bookings.
 
 ### Switch to TMDB mode
 
@@ -112,6 +112,6 @@ The optional MongoDB integration tests need a disposable replica-set database. C
 
 ## Credits and license
 
-ShowLatch's Hyderabad demo film details link to [BookMyShow](https://in.bookmyshow.com/explore/home/hyderabad) for current listings. BookMyShow owns or licenses the content and images on its site; ShowLatch links to those pages instead of copying their posters.
+Poster sources and YouTube video IDs are recorded with the catalog. Some previews are trailers or first glimpses.
 
 ShowLatch is maintained in [venky-iiits/ShowLatch](https://github.com/venky-iiits/ShowLatch)

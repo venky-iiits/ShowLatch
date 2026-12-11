@@ -3,10 +3,12 @@ import mongoose from 'mongoose';
 import connectDB from '../configs/db.js';
 import Movie from '../models/Movie.js';
 import Show from '../models/Show.js';
-import { DEMO_MOVIES } from '../services/demoCatalog.js';
+import { readFile } from 'node:fs/promises';
 import { HALLS, normalizeShowPrice } from '../services/nowPlayingShowSyncService.js';
 import { isMongoDuplicateKey } from '../services/seatService.js';
 import { getIndiaShowtimeDateKey, parseIndiaCinemaShowDateTime } from '../services/showtimeService.js';
+
+const DEMO_MOVIES = JSON.parse(await readFile(new URL('./data/telugu-2026.json', import.meta.url), 'utf8'));
 
 const PLACEHOLDER = '/demo-art/poster.png';
 // Snapshot of BookMyShow's Hyderabad listings checked on 10 Dec 2026.
@@ -15,7 +17,6 @@ const PLACEHOLDER = '/demo-art/poster.png';
 const MOVIE_SHOWTIMES = [
     { movieId: 'local-demo-vrushakarma', hall: HALLS[0], times: ['16:20', '19:35', '22:55'] },
     { movieId: 'local-demo-alias-rukmini', hall: HALLS[1], times: ['16:45', '19:40', '23:10'] },
-    { movieId: 'local-demo-maatrubhumi', hall: HALLS[2], times: ['16:20', '19:55', '22:35'] },
 ];
 
 const getIndiaScheduleDateKeys = (now, days) => {
@@ -55,13 +56,19 @@ async function main() {
         for (const movie of DEMO_MOVIES) {
             moviesInserted += await insertIfMissing(Movie, { _id: movie._id }, {
                 ...movie,
-                poster_path: PLACEHOLDER,
-                backdrop_path: PLACEHOLDER,
+                poster_path: movie.poster_path || PLACEHOLDER,
+                backdrop_path: movie.backdrop_path || movie.poster_path || PLACEHOLDER,
                 casts: [],
                 vote_average: 0,
             }, now);
 
+            // Upgrade only the curated catalog metadata of previously seeded titles.
+            const { catalog, poster_path, teaserId, mediaLabel, posterSource } = movie;
+            await Movie.updateOne({ _id: movie._id }, { $set: {
+                catalog, poster_path, backdrop_path: movie.backdrop_path || poster_path, teaserId, mediaLabel, posterSource,
+            } }, { timestamps: false });
             const movieSchedule = MOVIE_SHOWTIMES.find(({ movieId }) => movieId === movie._id);
+            if (!movieSchedule) continue;
             for (const date of dates) {
                 for (const time of movieSchedule.times) {
                     const identity = {

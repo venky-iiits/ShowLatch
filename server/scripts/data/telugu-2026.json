@@ -1,0 +1,902 @@
+[
+  {
+    "_id": "local-demo-vrushakarma",
+    "catalog": "telugu-2026",
+    "title": "Vrushakarma",
+    "release_date": "2026-12-04",
+    "original_language": "te",
+    "overview": "Fantasy · Thriller · Telugu release",
+    "runtime": 188,
+    "genres": [
+      {
+        "name": "Fantasy"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/portrait-Recovered%20(8)-560df7c0-c9cd-11f0-a68c-63e373bca38c.jpg",
+    "posterSource": "https://www.district.in/movies/vrushakarma-movie-tickets-in-madhira-MV210428",
+    "teaserId": "15IeODKM6KY",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/Vrushakarma_Horizontal_Poster2-e0723700-1883-11f1-8975-23b53556260b.jpg"
+  },
+  {
+    "_id": "local-demo-alias-rukmini",
+    "catalog": "telugu-2026",
+    "title": "Alias Rukmini",
+    "release_date": "2026-12-04",
+    "original_language": "te",
+    "overview": "Drama · Romance · Comedy · Telugu release",
+    "runtime": 140,
+    "genres": [
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Romance"
+      },
+      {
+        "name": "Comedy"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Alias-Rukmini-poster-9e3587b0-8f2b-11f1-af3a-2db36d360395.jpg",
+    "posterSource": "https://www.district.in/movies/alias-rukmini-movie-tickets-in-bhadrachalam-MV229981",
+    "teaserId": "XETlDWjzsx8",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/Alias-Rukmini1-a4d404c0-8f2b-11f1-a22f-4187574c1402.jpg"
+  },
+  {
+    "_id": "local-demo-srimathi",
+    "catalog": "telugu-2026",
+    "title": "Srimathi",
+    "release_date": "2026-12-04",
+    "original_language": "te",
+    "overview": "ZEE5 Telugu release.",
+    "runtime": 0,
+    "genres": [],
+    "poster_path": "https://i.ytimg.com/vi/KO5_RVDiZik/hqdefault.jpg",
+    "posterSource": "https://www.youtube.com/watch?v=KO5_RVDiZik",
+    "teaserId": "KO5_RVDiZik",
+    "mediaLabel": "teaser"
+  },
+  {
+    "_id": "local-demo-bhogi",
+    "catalog": "telugu-2026",
+    "title": "Bhogi",
+    "release_date": "2026-11-27",
+    "original_language": "te",
+    "overview": "Period · Drama · Action · Telugu release",
+    "runtime": 154,
+    "genres": [
+      {
+        "name": "Period"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Action"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/Bhogi-251075c0-1316-11f1-9659-cde28a068bb0.jpg",
+    "posterSource": "https://www.district.in/movies/bhogi-movie-tickets-in-chagallu-MV196977",
+    "teaserId": "qjp5KL_Zg4A",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/Bhogi_Horizontal_Poster2-a74a6ba0-c0b2-11f1-8a20-e9393ed0fe99.jpg"
+  },
+  {
+    "_id": "local-demo-mysaa",
+    "catalog": "telugu-2026",
+    "title": "Mysaa",
+    "release_date": "2026-11-27",
+    "original_language": "te",
+    "overview": "Period · Action · Thriller · Telugu release",
+    "runtime": 0,
+    "genres": [
+      {
+        "name": "Period"
+      },
+      {
+        "name": "Action"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster-16a6b5b0-b64c-11f1-afe4-d12fb72d7736.jpg",
+    "posterSource": "https://www.district.in/movies/mysaa-movie-tickets-in-darsi-MV201023",
+    "teaserId": "SORZsU6Ytp4",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2-0ace0680-b64c-11f1-8795-f1590addf992.jpg"
+  },
+  {
+    "_id": "local-demo-hey-kannamma",
+    "catalog": "telugu-2026",
+    "title": "Hey Kannamma",
+    "release_date": "2026-11-27",
+    "original_language": "te",
+    "overview": "Musical · Romance · Drama · Telugu release",
+    "runtime": 150,
+    "genres": [
+      {
+        "name": "Musical"
+      },
+      {
+        "name": "Romance"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/hey-kannamaa-ba445ee0-e250-11f1-941e-25c9a1fb214b.jpg",
+    "posterSource": "https://www.district.in/movies/hey-kannamma-movie-tickets-in-jind-MV239548",
+    "teaserId": "gqO8lE4ErQ4",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/hey-hori-944d3700-e252-11f1-93af-77713353362c.jpg"
+  },
+  {
+    "_id": "local-demo-high",
+    "catalog": "telugu-2026",
+    "title": "High",
+    "release_date": "2026-11-27",
+    "original_language": "te",
+    "overview": "Drama · Comedy · Telugu release",
+    "runtime": 139,
+    "genres": [
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Comedy"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/high-615a3270-d99d-11f1-9f4c-3f8f90f89558.jpg",
+    "posterSource": "https://www.district.in/movies/high-movie-tickets-in-attur-MV238606",
+    "teaserId": "7G9KBtN5G5Q",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/high-hori-63cfc650-d99d-11f1-b8b8-85e585488a48.jpg"
+  },
+  {
+    "_id": "local-demo-dad-s-little-friend",
+    "catalog": "telugu-2026",
+    "title": "Dad’s Little Friend",
+    "release_date": "2026-11-27",
+    "original_language": "te",
+    "overview": "Family · Drama · Telugu release",
+    "runtime": 137,
+    "genres": [
+      {
+        "name": "Family"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/dads-little-frinds-14ca4470-d35f-11f1-b23f-83f56b1fe8b9.jpg",
+    "posterSource": "https://www.district.in/movies/dad-s-little-friend-movie-tickets-in-bangarapet-MV238020",
+    "teaserId": "mvQ-9YuHXa4",
+    "mediaLabel": "trailer",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/dads-little-5db12080-d690-11f1-b001-d96c14112f54.jpg"
+  },
+  {
+    "_id": "local-demo-aakasamlo-oka-tara",
+    "catalog": "telugu-2026",
+    "title": "Aakasamlo Oka Tara",
+    "release_date": "2026-11-20",
+    "original_language": "te",
+    "overview": "Drama · Romance · Telugu release",
+    "runtime": 159,
+    "genres": [
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Romance"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/aaa-b442ca80-e8a5-11f1-a59c-a9ef15aff976.jpg",
+    "posterSource": "https://www.district.in/movies/aakasamlo-oka-tara-movie-tickets-in-repalle-MV203295",
+    "teaserId": "h3ElWvu31dc",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/aot-cover-41db3640-e4a8-11f1-b85a-6dcc6fa9d9d5.jpg"
+  },
+  {
+    "_id": "local-demo-dear-astronaut",
+    "catalog": "telugu-2026",
+    "title": "Dear Astronaut",
+    "release_date": "2026-11-20",
+    "original_language": "te",
+    "overview": "Drama · Sci-Fi · Telugu release",
+    "runtime": 0,
+    "genres": [
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Sci-Fi"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/dear-astromaout-05a904e0-e250-11f1-95f9-7bdde3a1a6d1.jpg",
+    "posterSource": "https://www.district.in/movies/dear-astronaut-movie-tickets-MV234496",
+    "teaserId": "a-pz3lqsMCA",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/dear-astronout-cover-01b5aaa0-e250-11f1-9d89-8fd38f9e421b.jpg"
+  },
+  {
+    "_id": "local-demo-mana-doctor-babe",
+    "catalog": "telugu-2026",
+    "title": "Mana Doctor Babe",
+    "release_date": "2026-11-20",
+    "original_language": "te",
+    "overview": "Romance · Drama · Telugu release",
+    "runtime": 128,
+    "genres": [
+      {
+        "name": "Romance"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/mana-posster-28371110-e312-11f1-8973-f52779986e62.png",
+    "posterSource": "https://www.district.in/movies/mana-doctor-babe-movie-tickets-in-rath-MV239810",
+    "teaserId": "n0WMV8m3OCA",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/mana-hori-9ce50fd0-e312-11f1-95fb-7939f3d157a8.jpg"
+  },
+  {
+    "_id": "local-demo-ene-repeat",
+    "catalog": "telugu-2026",
+    "title": "ENE Repeat",
+    "release_date": "2026-11-19",
+    "original_language": "te",
+    "overview": "Comedy · Drama · Telugu release",
+    "runtime": 155,
+    "genres": [
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/ENE-9dcd32c0-df29-11f1-b715-8b6ff78de85f.jpg",
+    "posterSource": "https://www.district.in/movies/ene-repeat-movie-tickets-in-kothapeta-MV227790",
+    "teaserId": "TXJrO0Lt2Q0",
+    "mediaLabel": "trailer",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/ENE-hori-9fc1fde0-df29-11f1-832b-f395af77baac.jpg"
+  },
+  {
+    "_id": "local-demo-jayannth-and-the-jingo-pen",
+    "catalog": "telugu-2026",
+    "title": "Jayannth and the Jingo Pen",
+    "release_date": "2026-11-14",
+    "original_language": "te",
+    "overview": "Family · Drama · Telugu release",
+    "runtime": 130,
+    "genres": [
+      {
+        "name": "Family"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/jayanath-the-pen-psoter-f1a0ce70-d835-11f1-803d-a327f335ce2d.jpg",
+    "posterSource": "https://www.district.in/movies/jayannth-the-jingo-pen-movie-tickets-in-machilipatnam-MV238560",
+    "teaserId": "GcnAk_oiLgA",
+    "mediaLabel": "trailer",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/jayannth-the-jingo--pen-f56a3280-d835-11f1-90fc-8df5063c6b42.jpg"
+  },
+  {
+    "_id": "local-demo-donga-naa-koduku",
+    "catalog": "telugu-2026",
+    "title": "Donga Naa Koduku",
+    "release_date": "2026-11-13",
+    "original_language": "te",
+    "overview": "Crime · Comedy · Telugu release",
+    "runtime": 131,
+    "genres": [
+      {
+        "name": "Crime"
+      },
+      {
+        "name": "Comedy"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/DNK-cc176df0-de55-11f1-a5a5-0d080bce3225.jpg",
+    "posterSource": "https://www.district.in/movies/donga-naa-koduku-movie-tickets-in-akividu-MV230033",
+    "teaserId": "dcVrYn74KjA",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/DNK-hori-86a91e20-de56-11f1-91c7-a33a8fb9d209.jpg"
+  },
+  {
+    "_id": "local-demo-chandrayan",
+    "catalog": "telugu-2026",
+    "title": "Chandrayan",
+    "release_date": "2026-11-13",
+    "original_language": "te",
+    "overview": "Adventure · Comedy · Telugu release",
+    "runtime": 137,
+    "genres": [
+      {
+        "name": "Adventure"
+      },
+      {
+        "name": "Comedy"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/chadryan-99a84540-d204-11f1-9551-7f915f1b4608.jpg",
+    "posterSource": "https://www.district.in/movies/chandrayan-movie-tickets-in-yadagirigutta-MV237649",
+    "teaserId": "fr7xj23M88I",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/first-chandryan-9dbdf490-d204-11f1-8a1f-87160b0c83c6.jpg"
+  },
+  {
+    "_id": "local-demo-talcum-powder",
+    "catalog": "telugu-2026",
+    "title": "Talcum Powder",
+    "release_date": "2026-11-13",
+    "original_language": "te",
+    "overview": "Crime · Comedy · Telugu release",
+    "runtime": 0,
+    "genres": [
+      {
+        "name": "Crime"
+      },
+      {
+        "name": "Comedy"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/talcom--a07ea700-dd90-11f1-bd99-a9cc7b6f1b30.jpg",
+    "posterSource": "https://www.district.in/movies/talcum-powder-movie-tickets-MV238616",
+    "teaserId": "Lg5ayMsXKsY",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/talcom-hori-a5693280-dd90-11f1-89b0-f5b693d4f338.jpg"
+  },
+  {
+    "_id": "local-demo-romeo-juliet",
+    "catalog": "telugu-2026",
+    "title": "Romeo Juliet",
+    "release_date": "2026-11-13",
+    "original_language": "te",
+    "overview": "Telugu release",
+    "runtime": 0,
+    "genres": [],
+    "poster_path": "https://img.youtube.com/vi/AZWA12pBo18/maxresdefault.jpg",
+    "posterSource": "https://www.filmibeat.com/telugu/movies/romeo-juliet.html",
+    "teaserId": "AZWA12pBo18",
+    "mediaLabel": "glimpse"
+  },
+  {
+    "_id": "local-demo-dark-chocolate",
+    "catalog": "telugu-2026",
+    "title": "Dark Chocolate",
+    "release_date": "2026-11-13",
+    "original_language": "te",
+    "overview": "Comedy · Psychological · Thriller · Telugu release",
+    "runtime": 112,
+    "genres": [
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Psychological"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/Dark-Chocolateh-927052d0-efb1-11f0-8350-c75297c08b3a.jpg",
+    "posterSource": "https://www.district.in/movies/dark-chocolate-movie-tickets-in-rewa-MV212635",
+    "teaserId": "Qn9mizAHVZI",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/Dark-Chocolate-hori-87e2e850-efb1-11f0-83fe-a9fba2cad128.jpg"
+  },
+  {
+    "_id": "local-demo-maya-lady",
+    "catalog": "telugu-2026",
+    "title": "Maya Lady",
+    "release_date": "2026-11-13",
+    "original_language": "te",
+    "overview": "Romance · Family · Drama · Telugu release",
+    "runtime": 128,
+    "genres": [
+      {
+        "name": "Romance"
+      },
+      {
+        "name": "Family"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster-a98f2c30-9618-11f1-8483-eb84b060bac3.jpg",
+    "posterSource": "https://www.district.in/movies/maya-lady-movie-tickets-in-delhi-ncr-MV230803",
+    "teaserId": "1b5o-_yZjAc",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2-a706d3a0-9618-11f1-8483-eb84b060bac3.jpg"
+  },
+  {
+    "_id": "local-demo-g-o-a-t",
+    "catalog": "telugu-2026",
+    "title": "G.O.A.T.",
+    "release_date": "2026-11-12",
+    "original_language": "te",
+    "overview": "Comedy · Drama · Action · Telugu release",
+    "runtime": 152,
+    "genres": [
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Action"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/Goat--poster-6c329250-0b0d-11f1-955d-73a5a3d54760.jpg",
+    "posterSource": "https://www.district.in/movies/g-o-a-t-movie-tickets-in-hyderabad-MV211406",
+    "teaserId": "n26QbDJxkzM",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/Horizontal-Goat_Hor-5eb42260-0b0d-11f1-8143-13d914657fd1.jpg"
+  },
+  {
+    "_id": "local-demo-summer-holidays",
+    "catalog": "telugu-2026",
+    "title": "Summer Holidays",
+    "release_date": "2026-11-06",
+    "original_language": "te",
+    "overview": "Family · Drama · Telugu release",
+    "runtime": 126,
+    "genres": [
+      {
+        "name": "Family"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/summer-hlidays-poster-e8d78670-d6a6-11f1-971c-3d8bf272d256.jpg",
+    "posterSource": "https://www.district.in/movies/summer-holidays-movie-tickets-in-bidar-MV238330",
+    "teaserId": "qGDcUEuMWGc",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/summer-holidays-hori-ed89eaf0-d6a6-11f1-8a47-f19196cf5d39.jpg"
+  },
+  {
+    "_id": "local-demo-aadarsha-kutumbam-house-no-47-ak47",
+    "catalog": "telugu-2026",
+    "title": "Aadarsha Kutumbam House No. 47 (AK47)",
+    "release_date": "2026-10-30",
+    "original_language": "te",
+    "overview": "Family · Comedy · Drama · Telugu release",
+    "runtime": 149,
+    "genres": [
+      {
+        "name": "Family"
+      },
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/aaadraha-poster-8af1d920-d115-11f1-bfc7-8d8f22105046.jpg",
+    "posterSource": "https://www.district.in/movies/aadarsha-kutumbam-house-no-47-movie-tickets-MV211590",
+    "teaserId": "-0NfIzrQSpQ",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/aadrsha-868f1b40-d115-11f1-b360-8bec5e5df96b.jpg"
+  },
+  {
+    "_id": "local-demo-cult",
+    "catalog": "telugu-2026",
+    "title": "#Cult",
+    "release_date": "2026-10-30",
+    "original_language": "te",
+    "overview": "Psychological · Thriller · Telugu release",
+    "runtime": 152,
+    "genres": [
+      {
+        "name": "Psychological"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/%23culr-f4109a80-b64a-11f1-a08a-b3051d917c39.jpg",
+    "posterSource": "https://www.district.in/movies/cult-movie-tickets-in-pamidi-MV216077",
+    "teaserId": "87E1t7g9TyI",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/cult-ee672bd0-b64a-11f1-aef7-67fbb9b5401a.jpg"
+  },
+  {
+    "_id": "local-demo-emo-emo-idi",
+    "catalog": "telugu-2026",
+    "title": "Emo Emo Idi",
+    "release_date": "2026-10-30",
+    "original_language": "te",
+    "overview": "Romance · Comedy · Drama · Telugu release",
+    "runtime": 0,
+    "genres": [
+      {
+        "name": "Romance"
+      },
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/emo-emo--a127d030-b8ad-11f1-860a-3d1ee9de9f03.jpg",
+    "posterSource": "https://www.district.in/movies/emo-emo-idi-movie-tickets-in-pedanandipadu-MV234312",
+    "teaserId": "xbW086g1pf8",
+    "mediaLabel": "glimpse",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/emo-emo-idli-hoir-9959f050-b8ac-11f1-b962-5f012ca5cd97.jpg"
+  },
+  {
+    "_id": "local-demo-killer",
+    "catalog": "telugu-2026",
+    "title": "Killer",
+    "release_date": "2026-10-30",
+    "original_language": "te",
+    "overview": "Sci-Fi · Action · Thriller · Telugu release",
+    "runtime": 115,
+    "genres": [
+      {
+        "name": "Sci-Fi"
+      },
+      {
+        "name": "Action"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/killer--0c0c8160-cdef-11f1-996f-53a0c2323997.jpg",
+    "posterSource": "https://www.district.in/movies/killer-movie-tickets-in-anaparthi-MV196971",
+    "teaserId": "ncHxarQfDno",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/cover%20Killer-2aa6c8b0-348a-11f0-aa9f-8fefdb33bbbf.jpg"
+  },
+  {
+    "_id": "local-demo-jayaho-ramanuja",
+    "catalog": "telugu-2026",
+    "title": "Jayaho Ramanuja",
+    "release_date": "2026-10-24",
+    "original_language": "te",
+    "overview": "Devotional · Drama · Telugu release",
+    "runtime": 141,
+    "genres": [
+      {
+        "name": "Devotional"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/jayao-psoter-a6f74f70-cde0-11f1-ab6a-c70a2baad515.jpg",
+    "posterSource": "https://www.district.in/movies/jayaho-ramanuja-movie-tickets-in-nandigama-MV236836",
+    "teaserId": "RhZ6QfYjog4",
+    "mediaLabel": "trailer",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/jayao-ramaunja-cover-aa0811e0-cde0-11f1-815b-ffeb428e04d4.jpg"
+  },
+  {
+    "_id": "local-demo-321",
+    "catalog": "telugu-2026",
+    "title": "321",
+    "release_date": "2026-10-23",
+    "original_language": "te",
+    "overview": "Romance · Drama · Comedy · Telugu release",
+    "runtime": 144,
+    "genres": [
+      {
+        "name": "Romance"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Comedy"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster-856a3720-bbc8-11f1-87ff-b5e77be97632.jpg",
+    "posterSource": "https://www.district.in/movies/321-love-marriage-vs-arranged-movie-tickets-in-chinnasalem-MV235016",
+    "teaserId": "3bg0MvAMoPI",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2-83032230-bbc8-11f1-a0ea-7befdb605402.jpg"
+  },
+  {
+    "_id": "local-demo-naa-wife-missing",
+    "catalog": "telugu-2026",
+    "title": "Naa Wife Missing",
+    "release_date": "2026-10-22",
+    "original_language": "te",
+    "overview": "Telugu release",
+    "runtime": 0,
+    "genres": [],
+    "poster_path": "https://i.ytimg.com/vi/jxiTZ0I8wRg/hqdefault.jpg",
+    "posterSource": "https://www.youtube.com/watch?v=jxiTZ0I8wRg",
+    "teaserId": "jxiTZ0I8wRg",
+    "mediaLabel": "teaser"
+  },
+  {
+    "_id": "local-demo-visa-vintara-saradaga",
+    "catalog": "telugu-2026",
+    "title": "VISA: Vintara Saradaga",
+    "release_date": "2026-10-17",
+    "original_language": "te",
+    "overview": "Comedy · Drama · Romance · Telugu release",
+    "runtime": 0,
+    "genres": [
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Romance"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/P%20VISA---Vintara-Saradaga%20(1)-5d9eab30-67b0-11f0-860b-0123967fd46d.jpg",
+    "posterSource": "https://www.district.in/movies/visa-vintara-saradaga-movie-tickets-in-manuguru-MV202929",
+    "teaserId": "Eu0K_iBdxlI",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/H%20VISA---Vintara-Saradaga-bce27c70-67b0-11f0-b49e-0daac2dae3b7.jpg"
+  },
+  {
+    "_id": "local-demo-garividi-lakshmi",
+    "catalog": "telugu-2026",
+    "title": "Garividi Lakshmi",
+    "release_date": "2026-10-17",
+    "original_language": "te",
+    "overview": "Telugu release",
+    "runtime": 0,
+    "genres": [],
+    "poster_path": "https://assets-in.bmscdn.com/discovery-catalog/events/et00520562-dbfnqvphzd-landscape.jpg",
+    "posterSource": "https://in.bookmyshow.com/movies/hyderabad/garividi-lakshmi/ET00520562",
+    "teaserId": "GiSqnQhWI80",
+    "mediaLabel": "trailer"
+  },
+  {
+    "_id": "local-demo-ranabaali",
+    "catalog": "telugu-2026",
+    "title": "Ranabaali",
+    "release_date": "2026-10-16",
+    "original_language": "te",
+    "overview": "Telugu release",
+    "runtime": 0,
+    "genres": [],
+    "poster_path": "https://assets.rbl.ms/63325280/origin.jpg",
+    "posterSource": "https://www.easterneye.biz/vijay-deverakonda-ranabaali-film/",
+    "teaserId": "o3Hk-2elXos",
+    "mediaLabel": "teaser"
+  },
+  {
+    "_id": "local-demo-crazy-kalyanam",
+    "catalog": "telugu-2026",
+    "title": "Crazy Kalyanam",
+    "release_date": "2026-10-16",
+    "original_language": "te",
+    "overview": "Comedy · Drama · Family · Telugu release",
+    "runtime": 144,
+    "genres": [
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Family"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/Crazy-Kalyanam-poster-4877a790-8f21-11f1-8960-1d5f0051eb67.jpg",
+    "posterSource": "https://www.district.in/movies/crazy-kalyanam-movie-tickets-in-madugula-MV229961",
+    "teaserId": "71x-nOos2rs",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Crazy-Kalyanam-hoir-42c58650-8f21-11f1-8960-1d5f0051eb67.jpg"
+  },
+  {
+    "_id": "local-demo-baa-baa-black-sheep",
+    "catalog": "telugu-2026",
+    "title": "Baa Baa Black Sheep",
+    "release_date": "2026-10-09",
+    "original_language": "te",
+    "overview": "Crime · Comedy · Drama · Telugu release",
+    "runtime": 135,
+    "genres": [
+      {
+        "name": "Crime"
+      },
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/Baa-Baa-Black-Sheep-09030ca0-a33e-11f0-9a9c-cd10283a4a65.jpg",
+    "posterSource": "https://www.district.in/movies/baa-baa-black-sheep-movie-tickets-in-pamidi-MV207408",
+    "teaserId": "kOulZfJg9q8",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/baa-baa-black-sheep-hoir-1e857d10-a33e-11f0-b6ab-35ca88c0d1a2.jpg"
+  },
+  {
+    "_id": "local-demo-comrade-kalyan",
+    "catalog": "telugu-2026",
+    "title": "Comrade Kalyan",
+    "release_date": "2026-10-09",
+    "original_language": "te",
+    "overview": "Period · Action · Political · Telugu release",
+    "runtime": 146,
+    "genres": [
+      {
+        "name": "Period"
+      },
+      {
+        "name": "Action"
+      },
+      {
+        "name": "Political"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster%20(2)-ba0c1f80-9eb2-11f1-a5d2-cb2f0ffeb965.jpg",
+    "posterSource": "https://www.district.in/movies/comrade-kalyan-movie-tickets-in-salur-MV231698",
+    "teaserId": "Tr-4d0FYNB8",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2%20(3)-bdaf36e0-9eb2-11f1-a863-6f3625423d66.jpg"
+  },
+  {
+    "_id": "local-demo-mayookha",
+    "catalog": "telugu-2026",
+    "title": "Mayookha",
+    "release_date": "2026-10-09",
+    "original_language": "te",
+    "overview": "Psychological · Thriller · Suspense · Telugu release",
+    "runtime": 131,
+    "genres": [
+      {
+        "name": "Psychological"
+      },
+      {
+        "name": "Thriller"
+      },
+      {
+        "name": "Suspense"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster-a868ad90-c20a-11f1-9836-a7b547c2f67b.jpg",
+    "posterSource": "https://www.district.in/movies/sks-mayookha-movie-tickets-in-tirupati-MV215820",
+    "teaserId": "pYB9ImQYNjY",
+    "mediaLabel": "trailer",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2-ae1d18c0-c20a-11f1-a0ae-119cdbbce349.jpg"
+  },
+  {
+    "_id": "local-demo-chakkora",
+    "catalog": "telugu-2026",
+    "title": "Chakkora",
+    "release_date": "2026-10-09",
+    "original_language": "te",
+    "overview": "Musical · Mystery · Telugu release",
+    "runtime": 138,
+    "genres": [
+      {
+        "name": "Musical"
+      },
+      {
+        "name": "Mystery"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/chakkora-7dbfa420-c211-11f1-87af-5dd403807ef5.jpg",
+    "posterSource": "https://www.district.in/movies/chakkora-lunar-love-bird-movie-tickets-in-ranastalam-MV235583",
+    "teaserId": "KwrSiBA8nhE",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/chakkora-hoir-7f8792e0-c211-11f1-bfd5-056c282c3490.jpg"
+  },
+  {
+    "_id": "local-demo-good-time",
+    "catalog": "telugu-2026",
+    "title": "Good Time",
+    "release_date": "2026-10-09",
+    "original_language": "te",
+    "overview": "Comedy · Drama · Telugu release",
+    "runtime": 136,
+    "genres": [
+      {
+        "name": "Comedy"
+      },
+      {
+        "name": "Drama"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster-353e9310-ac3a-11f1-af2d-95588dd62c21.jpg",
+    "posterSource": "https://www.district.in/movies/good-time-movie-tickets-in-damoh-MV233133",
+    "teaserId": "FH1tvh33PiI",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2-025c7390-ac3a-11f1-af2d-95588dd62c21.jpg"
+  },
+  {
+    "_id": "local-demo-anakapalli",
+    "catalog": "telugu-2026",
+    "title": "Anakapalli",
+    "release_date": "2026-10-02",
+    "original_language": "te",
+    "overview": "Action · Drama · Suspense · Thriller · Telugu release",
+    "runtime": 153,
+    "genres": [
+      {
+        "name": "Action"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Suspense"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/anakapalli-03df2770-c55e-11f1-ad42-ff23dc94cb08.jpg",
+    "posterSource": "https://www.district.in/movies/anakapalli-movie-tickets-in-anakapalle-MV221683",
+    "teaserId": "ff3VxRetvUA",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/anakaaplali-hori-0a0d0860-c55e-11f1-9dea-f56b523e2478.jpg"
+  },
+  {
+    "_id": "local-demo-si-yugandhar",
+    "catalog": "telugu-2026",
+    "title": "SI Yugandhar",
+    "release_date": "2026-10-02",
+    "original_language": "te",
+    "overview": "Action · Crime · Thriller · Telugu release",
+    "runtime": 151,
+    "genres": [
+      {
+        "name": "Action"
+      },
+      {
+        "name": "Crime"
+      },
+      {
+        "name": "Thriller"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/yougendr-ccaa3160-bb11-11f1-b988-2ff517aa1aa1.jpg",
+    "posterSource": "https://www.district.in/movies/sub-inspector-yugandhar-movie-tickets-in-pedanandipadu-MV234863",
+    "teaserId": "qAZol_1qsOg",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/si-yougendar-hori-ca420b00-bb11-11f1-a7c8-d5bb2d786859.jpg"
+  },
+  {
+    "_id": "local-demo-thellakaagitham",
+    "catalog": "telugu-2026",
+    "title": "Thellakaagitham",
+    "release_date": "2026-10-02",
+    "original_language": "te",
+    "overview": "Musical · Drama · Romance · Telugu release",
+    "runtime": 156,
+    "genres": [
+      {
+        "name": "Musical"
+      },
+      {
+        "name": "Drama"
+      },
+      {
+        "name": "Romance"
+      }
+    ],
+    "poster_path": "https://cdn.district.in/movies-assets/images/cinema/_Poster-11cd5aa0-b730-11f1-ac4a-cb08da184fee.jpg",
+    "posterSource": "https://www.district.in/movies/thellakaagitham-movie-tickets-in-bheemgal-MV233310",
+    "teaserId": "ZgSE001steA",
+    "mediaLabel": "teaser",
+    "backdrop_path": "https://cdn.district.in/movies-assets/images/cinema/_Horizontal_Poster2-146088a0-b730-11f1-923e-55ef90e41ebb.jpg"
+  }
+]

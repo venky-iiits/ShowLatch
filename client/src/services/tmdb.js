@@ -11,7 +11,7 @@ import {
 } from './homeNowShowingCache.js';
 
 import { buildApiUrl } from '../lib/apiClient.js';
-import { isDemoMovieId, LOCAL_DEMO_MODE } from './demoCatalog.js';
+import { fetchDemoMovies, isDemoMovieId, LOCAL_DEMO_MODE } from './demoCatalog.js';
 
 const runtimeEnv = import.meta.env || {};
 const MOCK_DATA_ENABLED = runtimeEnv.DEV === true && runtimeEnv.VITE_ENABLE_MOCK_DATA === 'true';
@@ -201,6 +201,7 @@ const releaseHeroConsumer = (request, consumer) => {
 };
 
 export const fetchHomeHero = ({ signal } = {}) => {
+    if (LOCAL_DEMO_MODE) return fetchDemoMovies({ signal }).then(movies => normalizeHeroResponse({ movies }));
     const request = getSharedHeroRequest();
     const consumer = {};
     request.consumers.add(consumer);
@@ -419,6 +420,7 @@ const developmentMockResult = async (limit) => ({
 });
 
 export const fetchHomeNowShowing = async ({ limit = 10, region, signal } = {}) => {
+    if (LOCAL_DEMO_MODE) return { movies: (await fetchDemoMovies({ signal })).slice(0, limit), source: 'mongodb', meta: {} };
     const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 10, 1), 20);
     const safeRegion = /^[A-Za-z]{2}$/.test(String(region || ''))
         ? String(region).toUpperCase()
@@ -491,6 +493,13 @@ const normalizeHomeTrailer = (entry) => {
 };
 
 export const fetchHomeTrailers = async ({ movieIds = [], signal } = {}) => {
+    if (LOCAL_DEMO_MODE) {
+        const movies = await fetchDemoMovies({ signal });
+        const trailers = movies.filter(movie => movieIds.includes(movie._id)).map(movie =>
+            normalizeHomeTrailer({ movieId: movie._id, key: movie.teaserId, available: Boolean(movie.teaserId),
+                provider: 'youtube', name: movie.title, type: movie.mediaLabel }));
+        return { trailers, meta: { requested: movieIds.length } };
+    }
     const ids = [...new Set(movieIds
         .map((id) => String(id || '').trim())
         .filter((id) => /^\d+$/.test(id)))]
@@ -530,6 +539,7 @@ export const fetchPopularMovies = async (options = {
     maxAdult: 2,
     fallbackMode: 'mock',
 }) => {
+    if (LOCAL_DEMO_MODE) return fetchDemoMovies({ signal: options?.signal });
     try {
         const randomRotate = options && options.randomRotate;
         const seedSize = options && Number.isInteger(options.dailySeedSize) ? options.dailySeedSize : 20;
@@ -632,6 +642,7 @@ export const fetchPopularMovies = async (options = {
 }
 
 export const fetchMovieDetails = async (id, { signal, fallbackMode = 'mock' } = {}) => {
+    if (LOCAL_DEMO_MODE && isDemoMovieId(id)) return (await fetchMovieShowtimes(id, { signal })).movie;
     try {
         const cacheKey = `tmdb_movie_details_${id}`;
         const CACHE_TTL_24H = 1000 * 60 * 60 * 24; // 24 hours in milliseconds
@@ -694,6 +705,7 @@ export const fetchMovieShowtimes = async (id, { signal } = {}) => {
 };
 
 export const fetchSimilarMovies = async (id, { signal, limit = 4 } = {}) => {
+    if (LOCAL_DEMO_MODE && isDemoMovieId(id)) return (await fetchDemoMovies({ signal })).filter(movie => movie._id !== id).slice(0, limit);
     const movieId = String(id || '').trim();
     if (!/^\d+$/.test(movieId)) throw new TypeError('A valid movie ID is required.');
     const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 4, 1), 20);
@@ -718,6 +730,7 @@ export const fetchLatestTrailers = async (opts = { limit: 10 }) => {
 };
 
 export const fetchUpcomingMovies = async ({ signal, fallbackMode = 'mock' } = {}) => {
+    if (LOCAL_DEMO_MODE) return (await fetchDemoMovies({ signal })).filter(movie => Date.parse(movie.release_date) > Date.now());
     try {
         const data = await fetchBackendJson('/upcoming?page=1', { signal });
         return onlyMoviesWithImages(data.results.map(movie => ({
@@ -735,6 +748,7 @@ export const fetchUpcomingMovies = async ({ signal, fallbackMode = 'mock' } = {}
 }
 
 export const fetchNowPlayingMovies = async ({ signal, fallbackMode = 'mock' } = {}) => {
+    if (LOCAL_DEMO_MODE) return (await fetchDemoMovies({ signal })).filter(movie => movie.bookable);
     try {
         const data = await fetchBackendJson('/now-playing?page=1', { signal });
         return onlyMoviesWithImages(data.results.map(movie => ({
@@ -752,6 +766,7 @@ export const fetchNowPlayingMovies = async ({ signal, fallbackMode = 'mock' } = 
 }
 
 export const searchMovies = async (query, { signal } = {}) => {
+    if (LOCAL_DEMO_MODE) return fetchDemoMovies({ signal, query });
     const data = await fetchBackendJson(
         `/search?query=${encodeURIComponent(query)}&page=1`,
         { signal },

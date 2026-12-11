@@ -5,9 +5,8 @@ import {
   fetchMovieShowtimes,
   fetchSimilarMovies,
 } from '../services/tmdb';
-import { StarIcon, Heart, PlayCircleIcon, RefreshCw, ExternalLink } from 'lucide-react'
+import { StarIcon, Heart, PlayCircleIcon, RefreshCw } from 'lucide-react'
 import timeFormat from '../lib/timeFormat'
-import { isDemoMovieId, LOCAL_DEMO_MODE } from '../services/demoCatalog.js';
 import MovieGrid from '../components/MovieGrid';
 import DateSelect from '../components/DateSelect';
 import Loading from '../components/Loading';
@@ -19,7 +18,6 @@ import { getTmdbImageUrl } from '../components/hero/heroImages';
 const MovieDetails = () => {
   const [movies, setMovies] = useState([]);
   const { id } = useParams();
-  const demoMovie = LOCAL_DEMO_MODE && isDemoMovieId(id);
   const [show, setShow] = useState(null);
   const [availableDates, setAvailableDates] = useState({});
   const [isSimulatedShowtime, setIsSimulatedShowtime] = useState(false);
@@ -57,7 +55,7 @@ const MovieDetails = () => {
       setIsSimulatedShowtime(false);
 
       const [movieResult, showtimeResult] = await Promise.allSettled([
-        demoMovie ? null : fetchMovieDetails(id, { signal: controller.signal, fallbackMode: 'none' }),
+        fetchMovieDetails(id, { signal: controller.signal, fallbackMode: 'none' }),
         fetchMovieShowtimes(id, { signal: controller.signal }),
       ]);
       if (controller.signal.aborted) return;
@@ -94,12 +92,10 @@ const MovieDetails = () => {
     });
 
     return () => controller.abort();
-  }, [demoMovie, id, showtimeReloadToken]);
+  }, [id, showtimeReloadToken]);
 
   useEffect(() => {
     const controller = new AbortController();
-
-    if (demoMovie) return undefined;
 
     const loadRecommendations = async () => {
       setMovies([]);
@@ -122,7 +118,7 @@ const MovieDetails = () => {
     void loadRecommendations();
 
     return () => controller.abort();
-  }, [demoMovie, id, recommendationReloadToken]);
+  }, [id, recommendationReloadToken]);
 
   // Shown 340px wide and as a blurred backdrop; w780 covers both on a 2x screen,
   // and the backdrop reuses the same download.
@@ -276,19 +272,14 @@ const MovieDetails = () => {
               {/* On a phone Buy Tickets takes a full row of its own, with the
                   trailer and favourite buttons sharing the row beneath it. */}
               <div className='flex items-center flex-wrap gap-3 md:gap-4 mt-4'>
-                {demoMovie ? (
-                  <span className="rounded-full border border-white/15 px-5 py-3 text-sm text-white/70">
-                    <PlayCircleIcon className="mr-2 inline h-5 w-5" aria-hidden="true" />
-                    Trailer unavailable
-                  </span>
-                ) : <button
+                <button
                   type="button"
                   onClick={handleWatchTrailer}
                   className="group flex items-center justify-center gap-3 px-8 py-4 max-md:flex-1 max-md:px-5 max-md:py-3.5 rounded-full md:backdrop-blur-sm border transition-all duration-300
                   hover:scale-105 active:scale-95 bg-white/10 hover:bg-white/20 border-white/20 hover:border-primary/40 cursor-pointer">
                   <PlayCircleIcon className="w-5 h-5" />
                   Watch Trailer
-                </button>}
+                </button>
                 <a href="#dateSelect" className="group flex items-center justify-center gap-3 px-12 py-6 max-md:order-first max-md:basis-full max-md:py-4 bg-linear-to-r from-primary to-primary-dull
                 hover:from-primary-dull hover:to-primary text-white font-semibold rounded-full shadow-lg shadow-primary/30
                 hover:shadow-xl hover:shadow-primary/60 hover:scale-105 active:scale-95 transition-all duration-300 border
@@ -313,7 +304,7 @@ const MovieDetails = () => {
         <DateSelect
           id={show._id || show.id}
           availableDates={availableDates}
-          showTimePreview={demoMovie}
+          showTimePreview={String(id).startsWith('local-demo-')}
           isSimulated={isSimulatedShowtime}
           status={showtimeStatus}
           error={showtimeError}
@@ -322,33 +313,14 @@ const MovieDetails = () => {
 
       </div>
 
-      {demoMovie && show?.externalBookingUrl && (
-        <section className="relative z-10 mx-6 mt-5 rounded-lg border border-white/10 bg-white/5 px-5 py-4 md:mx-6 lg:mx-40">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-3xl text-sm leading-6 text-white/70">
-              ShowLatch times and seats are for demo checkout. Check BookMyShow for current Hyderabad cinema listings and availability.
-            </p>
-            <a
-              href={show.externalBookingUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-primary/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/15"
-            >
-              Poster & live times on BookMyShow
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-      )}
-
-      {!demoMovie && <MovieTrailerModal
+      <MovieTrailerModal
         movie={show}
         open={trailerOpen}
         onClose={closeTrailer}
         onBuyTickets={scrollToShowtimes}
-      />}
+      />
 
-      {!demoMovie && <section className="relative z-10 w-full mt-16 pb-10">
+      <section className="relative z-10 w-full mt-16 pb-10">
         <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-10 xl:px-12">
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-5 md:mb-8">
             You May Also Like
@@ -413,7 +385,7 @@ const MovieDetails = () => {
             </button>
           </div>
         </div>
-      </section>}
+      </section>
     </main>
   ) : (
     <Loading />

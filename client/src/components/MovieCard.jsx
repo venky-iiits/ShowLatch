@@ -91,7 +91,7 @@ const MovieCard = ({ movie, ctaLabel = 'Book tickets' }) => {
     Comedy: '#70405f',
     Action: '#76412f',
   }[demoGenre] || '#433659';
-  const hasExternalPoster = Boolean(movie.externalBookingUrl);
+  const hasExternalPoster = Boolean(movie.externalBookingUrl && movie.poster_path === '/demo-art/poster.png');
   const imageSrc = hasExternalPoster
     ? ''
     : getTmdbImageUrl(movie.poster_path || movie.backdrop_path || movie.poster, 'w500');

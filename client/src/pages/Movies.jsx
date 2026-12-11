@@ -35,7 +35,7 @@ const Movies = () => {
   const trimmedQuery = searchQuery.trim();
   const hasSearchQuery = trimmedQuery.length >= 2;
   const searchStatus = isSearching
-    ? 'Searching the NitroCine catalog…'
+    ? 'Searching the ShowLatch catalog…'
     : hasSearchQuery
       ? `${displayedMovies.length} result${displayedMovies.length === 1 ? '' : 's'} for “${trimmedQuery}”`
       : trimmedQuery.length === 1
@@ -47,7 +47,7 @@ const Movies = () => {
       header={(
         <CatalogHeader
           icon={Clapperboard}
-          eyebrow="Explore NitroCine"
+          eyebrow="Explore ShowLatch"
           title="Now Showing"
           description="Discover audience favorites, current hits, and the next story worth seeing on the big screen."
           count={displayedMovies.length}

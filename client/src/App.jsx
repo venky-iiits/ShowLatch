@@ -7,9 +7,7 @@ import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
 import { useAppContext } from './context/AppContext';
 import Loading from './components/Loading';
-import { LOCAL_DEMO_MODE } from './services/demoCatalog.js';
 
-const DemoCatalog = lazy(() => import('./pages/DemoCatalog'));
 const Home = lazy(() => import('./pages/Home'));
 const Movies = lazy(() => import('./pages/Movies'));
 const MovieDetails = lazy(() => import('./pages/MovieDetails'));
@@ -33,8 +31,8 @@ const PageFallback = () => <Loading />;
 
 const AppRoutes = ({ includeAdmin = false, user = null }) => (
   <Routes>
-    <Route path='/' element={<ErrorBoundary>{LOCAL_DEMO_MODE ? <DemoCatalog /> : <Home />}</ErrorBoundary>} />
-    <Route path='/movies' element={<ErrorBoundary>{LOCAL_DEMO_MODE ? <DemoCatalog /> : <Movies />}</ErrorBoundary>} />
+    <Route path='/' element={<ErrorBoundary><Home /></ErrorBoundary>} />
+    <Route path='/movies' element={<ErrorBoundary><Movies /></ErrorBoundary>} />
     <Route path='/movies/:id' element={<ErrorBoundary><MovieDetails /></ErrorBoundary>} />
     <Route path='/my-bookings' element={<ErrorBoundary><MyBookings /></ErrorBoundary>} />
     <Route path='/loading/my-bookings' element={<Navigate to='/my-bookings' replace />} />

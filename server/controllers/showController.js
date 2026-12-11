@@ -1,7 +1,7 @@
 import Movie from '../models/Movie.js';
 import Show from '../models/Show.js';
 import { isLocalDemoMode } from '../configs/runtimeConfig.js';
-import { ALL_DEMO_MOVIE_IDS, DEMO_MOVIE_IDS, LEGACY_DEMO_MOVIE_IDS } from '../services/demoCatalog.js';
+import { ALL_DEMO_MOVIE_IDS } from '../services/demoCatalog.js';
 import { importTrendingMoviesLogic } from '../services/movieService.js';
 import { deleteKeys, getJson, rememberJson, setJson } from '../services/cacheService.js';
 import { invalidateMovieCatalog } from '../services/cacheInvalidationService.js';
@@ -61,7 +61,7 @@ const toTmdbMovie = (movie) => ({
 });
 
 const loadDatabaseMovies = async ({ query = null, limit = 20 } = {}) => {
-    const filter = { _id: { $nin: ALL_DEMO_MOVIE_IDS } };
+    const filter = { catalog: { $ne: 'telugu-2026' }, _id: { $nin: ALL_DEMO_MOVIE_IDS } };
     if (query) filter.title = { $regex: escapeRegex(query), $options: 'i' };
     const movies = await Movie.find(filter).sort({ updatedAt: -1 }).limit(limit).lean();
     return { page: 1, total_pages: 1, total_results: movies.length, results: movies.map(toTmdbMovie) };
@@ -561,7 +561,7 @@ export const getTmdbTrailers = async (req, res) => {
         try {
             payload = await getPublicHomePayload(limit, 'US', new Date());
         } catch {
-            const movies = await Movie.find({ _id: { $nin: ALL_DEMO_MOVIE_IDS }, poster_path: { $nin: [null, ''] } })
+            const movies = await Movie.find({ catalog: { $ne: 'telugu-2026' }, _id: { $nin: ALL_DEMO_MOVIE_IDS }, poster_path: { $nin: [null, ''] } })
                 .sort({ updatedAt: -1 })
                 .limit(limit)
                 .lean();
@@ -694,12 +694,15 @@ export const importTrendingMovies = async (req, res) => {
 export const getShows = async (req, res) => {
     try {
         if (isLocalDemoMode()) {
-            let ids = await Show.distinct('movie', openShowFilter({ $in: DEMO_MOVIE_IDS }));
-            if (!ids.length) {
-                ids = await Show.distinct('movie', openShowFilter({ $in: LEGACY_DEMO_MOVIE_IDS }));
+            const query = String(req.query?.q || '').trim().slice(0, 100);
+            const filter = { catalog: 'telugu-2026' };
+            if (query) filter.title = { $regex: escapeRegex(query.replace(/['’]/g, '’')), $options: 'i' };
+            let shows = await Movie.find(filter).sort({ release_date: -1, title: 1 }).lean();
+            if (!query && !shows.length) {
+                shows = await Movie.find({ _id: { $in: ALL_DEMO_MOVIE_IDS } }).sort({ title: 1 }).lean();
             }
-            const shows = await Movie.find({ _id: { $in: ids } }).sort({ title: 1 }).lean();
-            return res.set('Cache-Control', 'no-store').json({ success: true, shows });
+            const bookable = new Set(await Show.distinct('movie', openShowFilter({ $in: shows.map(movie => movie._id) })));
+            return res.set('Cache-Control', 'no-store').json({ success: true, shows: shows.map(movie => ({ ...movie, id: movie._id, bookable: bookable.has(movie._id) })) });
         }
         const result = await rememberJson(
             redisKeys.bookableNowShowing(TMDB_REGION, SCHEDULE_DAYS),
@@ -771,7 +774,7 @@ export const getShow = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Invalid movie ID.' });
         }
 
-        if (ALL_DEMO_MOVIE_IDS.includes(movieId)) {
+        if (movieId.startsWith('local-demo-')) {
             const movie = isLocalDemoMode() ? await Movie.findById(movieId).lean() : null;
             if (!movie) return res.status(404).json({ success: false, message: 'Movie not found.' });
             const dateTime = groupPersistedShowtimes(await readOpenShows(movieId));

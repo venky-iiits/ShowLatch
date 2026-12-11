@@ -1,3 +1,4 @@
+import { isDemoMovieId, LOCAL_DEMO_MODE } from '../services/demoCatalog';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Film, Play, Star, Volume2, VolumeX } from 'lucide-react';
 import BlurCircle from './BlurCircle';
@@ -56,7 +57,7 @@ const buildEmbedUrl = (key, { autoplay, muted }) => {
 
 const movieIdFor = (movie) => {
   const value = String(movie?._id || movie?.id || '').trim();
-  return /^\d+$/.test(value) ? value : '';
+  return (/^\d+$/.test(value) || (LOCAL_DEMO_MODE && isDemoMovieId(value))) ? value : '';
 };
 
 const mergeCandidateMovies = ({ featuredMovie, heroMovies, nowShowingMovies }) => {
