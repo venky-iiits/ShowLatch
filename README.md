@@ -1,21 +1,41 @@
 # ShowLatch
 
-ShowLatch is a cinema ticket booking app with movie discovery, showtimes, and an interactive seat map. Clerk handles sign-in, MongoDB holds seats during checkout, and Stripe confirms payments through a verified webhook. Paid tickets appear in **My Bookings**.
+ShowLatch is a movie ticket booking system for customers, theatre owners, and admins. Choose a city to see movies with bookable shows, pick a theatre and start time, then select seats. Clerk handles sign-in, MongoDB reserves seats, and Stripe test checkout produces a ticket after payment confirmation.
 
-In local demo mode, the homepage, movie pages, trailer previews, and title search use the 40-film Telugu catalog stored in MongoDB. Sample Hyderabad showtimes are available for Vrushakarma and Alias Rukmini.
+[Browse movies](https://client-seven-mu-47.vercel.app/) · [Book tickets by city](https://client-seven-mu-47.vercel.app/theater) · [Owner workspace](https://client-seven-mu-47.vercel.app/owner) · [Admin dashboard](https://client-seven-mu-47.vercel.app/admin) · [API readiness](https://showlatch.onrender.com/api/health/ready)
 
-## Hosted demo
+## Roles and access
 
-- [Open ShowLatch on Vercel](https://client-seven-mu-47.vercel.app/)
-- [ShowLatch API on Render](https://showlatch.onrender.com) · [API readiness](https://showlatch.onrender.com/api/health/ready)
+| Role | Access | Responsibilities |
+| --- | --- | --- |
+| Customer | Browse as a guest. Sign in to book. | Select a city, movie, theatre, showtime, and seats. Complete checkout and open the ticket in **My Bookings**. |
+| Theatre owner | Sign in at `/owner`, submit the theatre name, city, and street address, and wait for admin approval. | Add named screens, schedule movies, set base prices, and view bookings for the approved theatre. Owners can edit or delete shows until a booking record exists. |
+| Admin | Sign in at `/admin` with a Clerk account whose private metadata contains `"role": "admin"`. | Approve or reject theatre applications, manage the movie catalog and homepage posters, view registered users and bookings, and compare shows, paid bookings, tickets, and revenue by theatre, screen, or movie. |
 
-## Features
+To grant admin access, choose the ShowLatch instance in Clerk, open **Users**, select the account, and add `"role": "admin"` to its **Private metadata**, preserving any existing fields.
 
-- **Movie discovery** with Now Showing, upcoming releases, search, trailers, and favorites in TMDB mode.
-- **Local demo catalog** with movie posters, YouTube previews, and searchable Telugu titles.
-- **Seat selection** with availability updates and seat prices shown before checkout.
-- **Booking history** with ticket details and payment status.
-- **Admin dashboard** for showtime management, bookings, and homepage settings.
+## How a movie becomes bookable
+
+1. The admin adds a movie under **Manage Movies**. The owner submits a theatre application. These steps can happen independently.
+2. After approval, the owner adds a screen and schedules the movie with a date, India start time, and base ticket price. ShowLatch checks the movie duration to prevent overlapping shows on the screen.
+3. **Book tickets** lists the film in that theatre’s city when a show falls within the next seven days. Selecting the movie shows available times grouped by theatre.
+4. The customer chooses seats and proceeds to checkout. MongoDB holds the seats while payment is pending. A verified Stripe webhook confirms payment and the ticket appears in **My Bookings**. Expired unpaid holds release the seats for another customer.
+
+## Demo catalog and screenshots
+
+The MongoDB demo includes 40 Telugu films, poster art, and YouTube previews. Sample shows rotate across Pennar Talkies in Proddatur, Deccan Picture House in Hyderabad, and Krishna Cinemas in Vijayawada. All three venues use demo inventory. The catalog works with TMDB disabled.
+
+**1. Choose a city to browse its available movies.**
+
+![Movie poster cards for shows in Hyderabad](docs/screenshots/city-movies.jpg)
+
+**2. Open a movie and choose a theatre showtime.**
+
+![Showtimes grouped by theatre with screen names and ticket prices](docs/screenshots/showtimes.jpg)
+
+**3. Select seats for that show before checkout.**
+
+![Interactive seat map with a selected seat](docs/screenshots/seat-map.jpg)
 
 ## Run locally
 
@@ -26,8 +46,8 @@ git clone https://github.com/venky-iiits/ShowLatch.git
 cd ShowLatch
 npm --prefix server ci
 npm --prefix client ci
-cp server/.env.example server/.env
-cp client/.env.example client/.env.local
+cp -n server/.env.example server/.env
+cp -n client/.env.example client/.env.local
 ```
 
 Set the following values in `server/.env`. Keep credentials in your ignored local environment files.
@@ -68,7 +88,7 @@ npm --prefix client run dev
 
 Open [ShowLatch](http://localhost:5173). Pick a film, date, hall, and showtime to open the seat map. The [API readiness endpoint](http://localhost:3000/api/health/ready) reports whether the server can reach its configured dependencies.
 
-The seed imports the catalog from `server/scripts/data/telugu-2026.json` and updates its curated media fields. For the two scheduled films it adds missing future demo slots over three India calendar dates using the existing hall layout and pricing. ShowLatch seats are local test inventory. Rerunning the seed preserves existing shows, holds, and bookings.
+The seed reads `server/scripts/data/telugu-2026.json` and creates missing shows for the rolling demo schedule. Rerun it to replenish future dates. It targets the database in `MONGODB_URI`, so use a separate database for local experiments. Running it twice for the same dates preserves existing shows and bookings.
 
 ### Switch to TMDB mode
 
@@ -108,10 +128,10 @@ npm --prefix client run build
 
 The optional MongoDB integration tests need a disposable replica-set database. Configuration is documented in [server/.env.example](server/.env.example).
 
-
-
 ## Credits and license
 
 Poster sources and YouTube video IDs are recorded with the catalog. Some previews are trailers or first glimpses.
+
+ShowLatch builds on [Hoang Duc’s Cinema Booking project](https://github.com/HoangDuc1003/Cinema-booking) and is distributed under the [MIT license](LICENSE).
 
 ShowLatch is maintained in [venky-iiits/ShowLatch](https://github.com/venky-iiits/ShowLatch)
