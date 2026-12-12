@@ -21,9 +21,10 @@ const Theater = lazy(() => import('./pages/Theater'));
 // Admin pages
 const Layout = lazy(() => import('./pages/admin/Layout'));
 const DashBoard = lazy(() => import('./pages/admin/DashBoard'));
-const AddShows = lazy(() => import('./pages/admin/AddShows'));
 const ListShows = lazy(() => import('./pages/admin/ListShows'));
 const ListBookings = lazy(() => import('./pages/admin/ListBookings'));
+const TheatreApplications = lazy(() => import('./pages/TheatreApplications'));
+const ManageMovies = lazy(() => import('./pages/admin/ManageMovies'));
 const HeroSettings = lazy(() => import('./pages/admin/HeroSettings'));
 
 // Keep the cinematic loading surface consistent while route chunks resolve.
@@ -41,6 +42,7 @@ const AppRoutes = ({ includeAdmin = false, user = null }) => (
     <Route path='/theater' element={<ErrorBoundary><Theater /></ErrorBoundary>} />
     <Route path='/my-movies' element={<ErrorBoundary><MyMovies /></ErrorBoundary>} />
     <Route path="/movies/:id/:date" element={<ErrorBoundary><SeatLayout /></ErrorBoundary>} />
+    <Route path="/owner" element={user ? <TheatreApplications key={user.id} /> : <div className="pt-28 flex justify-center"><SignIn routing="hash" fallbackRedirectUrl="/owner" /></div>} />
     {includeAdmin && <Route path="/admin/*" element={user ? (
       <ErrorBoundary><Layout /></ErrorBoundary>
     ) : (
@@ -49,7 +51,9 @@ const AppRoutes = ({ includeAdmin = false, user = null }) => (
       </div>
     )}>
       <Route index element={<DashBoard />} />
-      <Route path="add-shows" element={<AddShows />} />
+      <Route path="add-shows" element={<Navigate to="/admin/list-shows" replace />} />
+      <Route path="theatres" element={<TheatreApplications admin />} />
+      <Route path="movies" element={<ManageMovies />} />
       <Route path="hero" element={<HeroSettings />} />
       <Route path="list-shows" element={<ListShows />} />
       <Route path="list-bookings" element={<ListBookings />} />

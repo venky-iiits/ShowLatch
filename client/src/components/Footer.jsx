@@ -29,6 +29,7 @@ const Footer = () => {
             {/* Full-height rows on a phone so each link is a 44px target. */}
             <ul className="text-sm md:space-y-2 text-gray-400">
 
+              <li><a href="/owner" className="inline-flex min-h-11 items-center hover:text-white">Theatre owner registration</a></li>
               <li>
                 <a href="#" className="inline-flex min-h-11 min-w-11 items-center md:min-h-0 md:min-w-0 hover:text-white transition-colors" 
                   onClick={(e) => { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); }}>

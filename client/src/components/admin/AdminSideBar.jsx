@@ -1,6 +1,6 @@
 import React from 'react'
 import { assets } from '../../assets/assets'
-import { ImagePlusIcon, LayoutDashboardIcon, ListCollapseIcon, ListIcon, PlusSquareIcon } from 'lucide-react'
+import { ImagePlusIcon, LayoutDashboardIcon, ListCollapseIcon, ListIcon } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const AdminSideBar = () => {
@@ -13,7 +13,8 @@ const AdminSideBar = () => {
 
     const adminNavLinks = [
         {name:'Dashboard', path:'/admin', icon:LayoutDashboardIcon},
-        {name:'Add Shows', path:'/admin/add-shows', icon:PlusSquareIcon},
+        {name:'Theatres', path:'/admin/theatres', icon:ListIcon},
+        {name:'Manage Movies', path:'/admin/movies', icon:ListIcon},
         {name:'Hero', path:'/admin/hero', icon:ImagePlusIcon},
         {name:'List Shows', path:'/admin/list-shows', icon:ListIcon},
         {name:'List Bookings', path:'/admin/list-bookings', icon:ListCollapseIcon},

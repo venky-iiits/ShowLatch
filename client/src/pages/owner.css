@@ -1,0 +1,28 @@
+.owner-page{max-width:1120px;margin:auto;padding:clamp(7rem,14vh,10rem) 24px 5rem;color-scheme:dark}
+.owner-heading,.owner-line,.owner-tools,.owner-address,.owner-secondary{display:flex;align-items:center;gap:.75rem}
+.owner-heading,.owner-line,.owner-tools{justify-content:space-between}
+.owner-heading{margin-bottom:2rem;flex-wrap:wrap}
+.owner-heading h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:650;letter-spacing:-.05em;line-height:1.1}
+.owner-columns{display:grid;grid-template-columns:minmax(210px, .42fr) minmax(0,1fr);align-items:start;gap:1rem}
+.owner-panel{min-width:0;background:#151418;border:1px solid #343138;border-radius:18px;padding:clamp(18px,3vw,32px);overflow-wrap:anywhere}
+.owner-panel h2{font-size:1.5rem;font-weight:600}
+.owner-panel p,.owner-choice small{color:#b9b4c0}
+.owner-picker h2{font-size:1rem}
+.owner-picker .owner-line{margin-bottom:.8rem}
+.owner-choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border-radius:9px;padding:12px;color:#d0cbd4}
+.owner-choice small,.owner-choice strong{display:block}
+.owner-choice[aria-pressed=true]{background:#39222c;color:#ffd5df;box-shadow:inset 3px 0 #ff5278}
+.owner-secondary,.owner-submit,.owner-tools button{border-radius:9px;padding:.6rem .9rem;font-weight:550}
+.owner-secondary,.owner-refresh{border:1px solid #514952}
+.owner-submit,.owner-tools nav button[aria-pressed=true]{background:#9c2848;color:white}
+.owner-status{text-transform:capitalize;font-size:.85rem;border-radius:20px;background:#42351e;color:#ffe4a1;padding:.3rem .7rem}
+.owner-status[data-status=approved]{background:#193c31;color:#9ce6be}
+.owner-status[data-status=rejected]{background:#492633;color:#ffc1cb}
+.owner-address{margin-top:.4rem}
+.owner-note,.owner-tools{border-top:1px solid #39353c;margin-top:1.5rem;padding-top:1.25rem}
+.owner-form,.owner-panel form{display:grid;gap:.85rem;margin-top:1.2rem}
+.owner-panel input,.owner-panel select{display:block;width:100%;min-width:0;color:white;background:#201e24;border:1px solid #49444d;border-radius:8px;padding:.65rem;margin-top:.3rem}
+.owner-panel button:focus-visible,.owner-panel input:focus-visible,.owner-panel select:focus-visible{outline:2px solid #ff7599;outline-offset:2px}
+.owner-tools{flex-wrap:wrap}.owner-tools nav{display:flex;flex-wrap:wrap;gap:.2rem}
+.owner-screens li{border-bottom:1px solid #39353c;padding:.6rem 0}
+@media(max-width:700px){.owner-columns{grid-template-columns:1fr}.owner-page{padding-inline:16px}.owner-tools button{padding:.55rem .65rem}}
