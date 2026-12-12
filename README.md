@@ -132,6 +132,6 @@ The optional MongoDB integration tests need a disposable replica-set database. C
 
 Poster sources and YouTube video IDs are recorded with the catalog. Some previews are trailers or first glimpses.
 
-ShowLatch builds on [Hoang Duc’s Cinema Booking project](https://github.com/HoangDuc1003/Cinema-booking) and is distributed under the [MIT license](LICENSE).
+
 
 ShowLatch is maintained in [venky-iiits/ShowLatch](https://github.com/venky-iiits/ShowLatch)
