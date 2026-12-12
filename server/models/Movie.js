@@ -20,6 +20,7 @@ const movieSchema = new mongoose.Schema(
         teaserId: String,
         mediaLabel: String,
         posterSource: String,
+        adminEdited: Boolean,
         catalog: { type: String, index: true },
         externalBookingUrl: { type: String, default: '' },
         externalBookingSource: { type: String, default: '' },

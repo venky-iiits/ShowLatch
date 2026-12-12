@@ -5,7 +5,6 @@ import { isLocalDemoMode } from '../configs/runtimeConfig.js';
 import { ALL_DEMO_MOVIE_IDS } from '../services/demoCatalog.js';
 import { importTrendingMoviesLogic } from '../services/movieService.js';
 import { deleteKeys, getJson, rememberJson, setJson } from '../services/cacheService.js';
-import { invalidateMovieCatalog } from '../services/cacheInvalidationService.js';
 import { redisKeys, redisTtl } from '../services/redisKeys.js';
 import { createHeroEtag, getPublicHomeHero, matchesHeroEtag } from '../services/heroService.js';
 import {
@@ -20,7 +19,7 @@ import {
     normalizeTrailerMovieIds,
 } from '../services/tmdbTrailerService.js';
 import { calculateCurrentSlot, getPublicHomePayload } from '../services/catalogRefreshService.js';
-import { groupPersistedShowtimes, parseIndiaCinemaShowDateTime, parseCinemaShowDateTime } from '../services/showtimeService.js';
+import { groupPersistedShowtimes } from '../services/showtimeService.js';
 import { requestIdFor } from '../middleware/requestContext.js';
 import { LockBusyError } from '../services/lockService.js';
 import { isScheduledMovie } from '../services/scheduleMovieService.js';
@@ -640,66 +639,6 @@ export const getNowPlayingMovies = async (req, res) => {
     }
 };
 
-export const addShow = async (req, res) => {
-    try {
-        const { movieId, showInput, showPrice } = req.body;
-        if (!movieId || !Array.isArray(showInput) || (!Number.isFinite(Number(showPrice)) || Number(showPrice) <= 0)) {
-            return res.status(400).json({ success: false, message: 'Invalid show input.' });
-        }
-
-        const demo = isLocalDemoMode();
-        let movie = await Movie.findById(String(movieId));
-        if (demo && movie?.catalog !== 'telugu-2026') {
-            return res.status(404).json({ success: false, message: 'Demo movie not found.' });
-        }
-        if (!movie) {
-            const movieDetails = await fetchMovieFromTmdb(movieId);
-            movie = await Movie.findOneAndUpdate(
-                { _id: String(movieId) },
-                { $setOnInsert: movieDetails },
-                { new: true, upsert: true },
-            );
-        }
-
-        const showsToCreate = [];
-        for (const show of showInput) {
-            for (const time of show.times || []) {
-                showsToCreate.push({
-                    movie: String(movieId),
-                    showDateTime: demo ? parseIndiaCinemaShowDateTime(show.date, time) : parseCinemaShowDateTime(show.date, time),
-                    ...(demo && { source: 'local-demo', region: 'IN' }),
-                    showPrice: Number(showPrice),
-                    hall: show.hall || (demo ? 'Hall 1' : ''),
-                    occupiedSeats: {},
-                });
-            }
-        }
-
-        if (!showsToCreate.length) {
-            return res.status(400).json({ success: false, message: 'At least one valid showtime is required.' });
-        }
-        if (demo) {
-            if (showsToCreate.some(show => show.showDateTime <= new Date())) throw new RangeError('Choose a future showtime.');
-            await Show.db.transaction(session => Show.insertMany(showsToCreate, { session, ordered: true }));
-        } else {
-            await Show.insertMany(showsToCreate, { ordered: false });
-        }
-        await invalidateMovieCatalog(String(movieId));
-        return res.json({ success: true, message: 'Show added successfully.' });
-    } catch (error) {
-        console.error('[addShow]', error.message);
-        const status = error instanceof RangeError ? 400 : error?.code === 11000 ? 409 : 500;
-        return res.status(status).json({
-            success: false,
-            message: status === 400
-                ? error.message
-                : status === 409
-                    ? 'One or more showtimes already exist.'
-                    : 'Unable to add shows.',
-        });
-    }
-};
-
 export const importTrendingMovies = async (req, res) => {
     try {
         const result = await importTrendingMoviesLogic();
@@ -794,7 +733,7 @@ export const getShow = async (req, res) => {
         }
 
         if (movieId.startsWith('local-demo-')) {
-            const movie = isLocalDemoMode() ? await Movie.findById(movieId).lean() : null;
+            const movie = isLocalDemoMode() ? await Movie.findOne({ _id: movieId, catalog: { $ne: 'removed' } }).lean() : null;
             if (!movie) return res.status(404).json({ success: false, message: 'Movie not found.' });
             const dateTime = groupPersistedShowtimes(await readOpenShows(movieId));
             return res.set('Cache-Control', 'no-store').json({ success: true, movie, dateTime, simulated: false });
@@ -867,7 +806,6 @@ export const getShow = async (req, res) => {
 
 export default {
     getNowPlayingMovies,
-    addShow,
     importTrendingMovies,
     getShows,
     getCinemas,

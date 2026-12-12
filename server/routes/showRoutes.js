@@ -1,6 +1,5 @@
 import express from 'express'
 import {
-    addShow,
     getCinemas,
     getHomeHero,
     getNowPlayingMovies,
@@ -21,15 +20,16 @@ import {
     syncNowPlayingShowsAdmin,
 } from '../controllers/showController.js';
 import { protectAdmin } from '../middleware/auth.js';
+import { customerSchedule } from '../controllers/customerSchedule.js';
 const showRouter = express.Router();
 
 showRouter.get('/now-playing',protectAdmin,getNowPlayingMovies)
 // Writes movies to the database, so it is a POST: a GET must never change data.
 showRouter.post('/import-trending', protectAdmin, importTrendingMovies)
-showRouter.post('/add',protectAdmin ,addShow)
 showRouter.post('/sync-now-playing', protectAdmin, syncNowPlayingShowsAdmin)
 showRouter.get('/hero', getHomeHero)
 showRouter.get('/all',getShows)
+showRouter.get('/customer-schedule', customerSchedule);
 showRouter.get('/cinemas',getCinemas)
 showRouter.get('/tmdb/popular', getTmdbPopular)
 showRouter.get('/tmdb/upcoming', getTmdbUpcoming)

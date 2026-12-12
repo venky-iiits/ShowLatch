@@ -12,7 +12,21 @@ import {
     randomizeHeroAction,
 } from '../controllers/adminController.js';
 
+import { listCatalogMovies, saveCatalogMovie, deleteCatalogMovie } from '../controllers/adminMovies.js';
+
+import { listApplications, reviewApplication } from '../controllers/theatreController.js';
+
+import { theatreStats } from '../controllers/theatreStats.js';
+
 const adminRouter = express.Router();
+
+adminRouter.get('/theatres', protectAdmin, listApplications);
+adminRouter.patch('/theatres/:id', protectAdmin, reviewApplication);
+adminRouter.get('/theatre-stats', protectAdmin, theatreStats);
+adminRouter.delete('/movies/:id', protectAdmin, deleteCatalogMovie);
+adminRouter.get('/movies', protectAdmin, listCatalogMovies);
+adminRouter.post('/movies', protectAdmin, saveCatalogMovie);
+adminRouter.put('/movies/:id', protectAdmin, saveCatalogMovie);
 
 adminRouter.get('/is-admin', protectAdmin,isAdmin)
 adminRouter.get('/dashboard', protectAdmin,getDashboardData)
