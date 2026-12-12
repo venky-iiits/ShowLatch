@@ -12,8 +12,19 @@ import {
     updateProfile,
 } from '../controllers/userController.js';
 
+import { applyForTheatre, listOwnerTheatres } from '../controllers/theatreController.js';
+
+import { approvedOwner, ownerSchedule, addScreen, scheduleShow, deleteShow } from '../controllers/ownerShows.js';
+
 const userRouter = express.Router();
 
+userRouter.get('/theatres/:id/schedule', requireAuth(), approvedOwner, ownerSchedule);
+userRouter.post('/theatres/:id/screens', requireAuth(), approvedOwner, addScreen);
+userRouter.put('/theatres/:id/shows/:showId', requireAuth(), approvedOwner, scheduleShow);
+userRouter.delete('/theatres/:id/shows/:showId', requireAuth(), approvedOwner, deleteShow);
+userRouter.post('/theatres/:id/shows', requireAuth(), approvedOwner, scheduleShow);
+userRouter.get('/theatres', requireAuth(), listOwnerTheatres);
+userRouter.post('/theatres', requireAuth(), applyForTheatre);
 userRouter.get('/bookings', requireAuth(), getUserBookings)
 userRouter.post('/update-favorite', requireAuth(), updateFavorite)
 userRouter.get('/favorites', requireAuth(), getFavorites)

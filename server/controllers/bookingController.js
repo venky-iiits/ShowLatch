@@ -190,7 +190,10 @@ export const createBooking = async (req, res) => {
                 let booking;
                 try {
                     await session.withTransaction(async () => {
-                        const currentShow = await Show.findById(show._id).session(session);
+                        // Owner edits and seat holds must contend on the same show document.
+                        const currentShow = show.theatre
+                            ? await Show.findOneAndUpdate({ _id: show._id }, { $inc: { __v: 1 } }, { session, returnDocument: 'after' })
+                            : await Show.findById(show._id).session(session);
                         if (!currentShow) throw Object.assign(new Error('Show not found.'), { statusCode: 404 });
                         if (!currentShow.bookingOpen || currentShow.showDateTime <= new Date()
                             || currentShow.showDateTime >= new Date(Date.now() + BOOKING_WINDOW_MS)) {

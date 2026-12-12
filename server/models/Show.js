@@ -2,6 +2,9 @@ import mongoose from "mongoose";
 
 const showSchema = new mongoose.Schema(
     {
+        theatre: { type: mongoose.Schema.Types.ObjectId, ref: 'Theatre', index: true },
+        screen: { type: mongoose.Schema.Types.ObjectId, ref: 'Screen', index: true },
+        endsAt: Date,
         movie: { type: String, required: true, ref: 'Movie' },
         showDateTime: { type: Date, required: true },
         showPrice: { type: Number, required: true },

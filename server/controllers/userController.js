@@ -1,3 +1,4 @@
+import Theatre from '../models/Theatre.js';
 import { syncClerkUser } from '../services/clerkUserService.js';
 import { clerkClient } from "@clerk/express";
 import Movies from "../models/Movie.js";
@@ -31,7 +32,9 @@ export const syncSignedInUser = async (req, res) => {
     try {
         const user = await clerkClient.users.getUser(requireUserId(req));
         await syncClerkUser(user);
-        return res.json({ success: true, isAdmin: user.privateMetadata?.role === 'admin' });
+        const isAdmin = user.privateMetadata?.role === 'admin';
+        const role = isAdmin ? 'admin' : await Theatre.exists({ owner: user.id, status: 'approved' }) ? 'owner' : 'customer';
+        return res.json({ success: true, isAdmin, role });
     } catch (error) {
         return failUserRequest(res, 'user-sync-failed', error, 'Unable to sync user.', error.status === 401 ? 401 : 500);
     }
