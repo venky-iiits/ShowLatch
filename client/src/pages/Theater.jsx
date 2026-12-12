@@ -3,7 +3,10 @@ import { Film } from 'lucide-react';
 import CatalogCollectionPage from '../components/CatalogCollectionPage';
 import { fetchNowPlayingMovies } from '../services/tmdb';
 
-const Theater = () => (
+import CityBooking from './CityBooking';
+import { LOCAL_DEMO_MODE } from '../services/demoCatalog';
+
+const Theater = () => LOCAL_DEMO_MODE ? <CityBooking/> : (
   <CatalogCollectionPage
     icon={Film}
     eyebrow="Playing now"

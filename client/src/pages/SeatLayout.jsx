@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { ClockIcon, ArrowRight, Users, Calendar, Star, MapPin, RefreshCw } from 'lucide-react'
 import BlurCircle from '../components/BlurCircle'
 import toast from 'react-hot-toast'
@@ -83,6 +83,8 @@ const Seat = React.memo(({ seatId, status, type, showPrice, locked, onClick }) =
 const SeatLayout = () => {
   const { user, axios } = useAppContext()
   const { id, date } = useParams()
+  const [searchParams] = useSearchParams()
+  const requestedShow = searchParams.get('show')
   const navigate = useNavigate()
 
   const [selectedSeats, setSelectedSeats] = useState([])
@@ -231,6 +233,13 @@ const SeatLayout = () => {
         const movieData = await fetchShow(controller.signal);
         if (!mounted) return;
 
+        if (requestedShow) {
+          const chosen = movieData.dateTime[date]?.find(item => showIdOf(item) === requestedShow);
+          if (!chosen || new Date(chosen.time) <= new Date()) throw new Error('This showtime is no longer available. Choose another showtime.');
+          movieData.dateTime = { [date]: [chosen] };
+          setSelectedHall(chosen.hall);
+          setSelectedTime(chosen);
+        }
         setShow(movieData);
         timerId = setTimeout(() => {
           if (mounted) setIsVisible(true);
@@ -252,7 +261,7 @@ const SeatLayout = () => {
       if (timerId) clearTimeout(timerId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, date, reloadToken]);
+  }, [id, date, requestedShow, reloadToken]);
 
   useEffect(() => {
     let mounted = true

@@ -1,3 +1,4 @@
+import { LOCAL_DEMO_MODE } from '../services/demoCatalog';
 import React, { useCallback, useEffect, useState, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { assets } from '../assets/assets'
@@ -8,7 +9,7 @@ import useBodyScrollLock from '../hooks/useBodyScrollLock'
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Movies', path: '/movies' },
-  { name: 'Theater', path: '/theater' },
+  { name: LOCAL_DEMO_MODE ? 'Book tickets' : 'Theater', path: '/theater' },
   { name: 'Releases', path: '/releases' },
   { name: 'Favorites', path: '/favorite' },
 ];
