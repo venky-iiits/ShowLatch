@@ -21,6 +21,46 @@ To grant admin access, choose the ShowLatch instance in Clerk, open **Users**, s
 3. **Book tickets** lists the film in that theatre’s city when a show falls within the next seven days. Selecting the movie shows available times grouped by theatre.
 4. The customer chooses seats and proceeds to checkout. MongoDB holds the seats while payment is pending. A verified Stripe webhook confirms payment and the ticket appears in **My Bookings**. Expired unpaid holds release the seats for another customer.
 
+## ⚙️ How It Works (Request Flow)
+
+After a signed-in customer chooses a city, movie, theatre, and showtime, ShowLatch handles the booking as follows.
+
+```mermaid
+sequenceDiagram
+    actor Customer
+    participant UI as React frontend
+    participant API as Express API
+    participant DB as MongoDB
+    participant Stripe as Stripe Checkout
+
+    Customer->>UI: Select seats and proceed to checkout
+    UI->>API: POST /api/booking/create with show ID and seats
+    API->>DB: Create pending booking and hold seats in one transaction
+    alt A selected seat is already taken
+        DB-->>API: Seat conflict, transaction rolled back
+        API-->>UI: 409 Conflict
+        UI-->>Customer: Choose available seats
+    else Seats held
+        DB-->>API: Pending booking ID
+        API->>Stripe: Create checkout session for this booking
+        Stripe-->>API: Checkout URL
+        API-->>UI: Return checkout URL
+        UI-->>Customer: Redirect to Stripe Checkout
+        Customer->>Stripe: Submit test payment
+        Stripe->>API: Send signed payment webhook
+        API->>API: Verify signature and paid status
+        API->>DB: Mark booking paid and confirm seats
+        Customer->>UI: Open My Bookings
+        UI->>API: Request booking history
+        API->>DB: Read bookings for signed-in customer
+        DB-->>API: Confirmed booking
+        API-->>UI: Return ticket details
+        UI-->>Customer: Display ticket and seat numbers
+    end
+```
+
+If the customer leaves checkout, the unpaid hold expires and the seats become available again. If the customer returns before the webhook arrives, the booking stays pending until the server confirms payment.
+
 ## Demo catalog and screenshots
 
 The MongoDB demo includes 40 Telugu films, poster art, and YouTube previews. Sample shows rotate across Pennar Talkies in Proddatur, Deccan Picture House in Hyderabad, and Krishna Cinemas in Vijayawada. All three venues use demo inventory. The catalog works with TMDB disabled.
