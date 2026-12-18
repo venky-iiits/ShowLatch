@@ -1,3 +1,4 @@
+import { preferenceKey, readPreference } from '../lib/browserPreferences.js';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from "react"
 import { useUser, useAuth } from "@clerk/react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -127,10 +128,10 @@ export const AppProvider = ({ children }) => {
   ));
   useEffect(() => {
     if (!needsGoogleAvatar) return;
-    const attemptKey = `nitro_avatar_sync:${user.id}`;
+    const attemptKey = `avatar_sync:${user.id}`;
     try {
-      if (sessionStorage.getItem(attemptKey)) return;
-      sessionStorage.setItem(attemptKey, '1');
+      if (readPreference(sessionStorage, attemptKey)) return;
+      sessionStorage.setItem(preferenceKey(attemptKey), '1');
     } catch {
       // Storage blocked: the server refuses to overwrite a real picture, so a repeat is harmless.
     }

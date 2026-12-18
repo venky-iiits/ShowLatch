@@ -1,8 +1,9 @@
+import { preferenceKey, readPreference } from './browserPreferences.js';
 import { useSyncExternalStore } from 'react';
 
 // Favorites live in localStorage so they work signed out. Every reader and writer
 // goes through here so the key, the id rule and the change event stay in one place.
-const STORAGE_KEY = 'nitro_favorites';
+const STORAGE_KEY = preferenceKey('favorites');
 const CHANGE_EVENT = 'favoritesUpdated';
 const EMPTY = Object.freeze([]);
 
@@ -21,7 +22,7 @@ const parse = (raw) => {
 
 const readRaw = () => {
     try {
-        return localStorage.getItem(STORAGE_KEY);
+        return readPreference(localStorage, 'favorites');
     } catch {
         // Storage blocked (private mode, sandboxed iframe): behave as an empty list.
         return null;

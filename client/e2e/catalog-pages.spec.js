@@ -68,7 +68,7 @@ for (const catalogCase of catalogCases) {
 test('Favorites initializes from real localStorage with no loading flash', async ({ page }) => {
   await fulfillImages(page);
   await page.addInitScript((movies) => {
-    localStorage.setItem('nitro_favorites', JSON.stringify(movies));
+    localStorage.setItem('showlatch_favorites', JSON.stringify(movies));
   }, serverMovies.slice(0, 2));
   await page.goto('/favorite');
 

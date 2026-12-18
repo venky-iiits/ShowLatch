@@ -3,7 +3,7 @@ const parsePositiveInteger = (value, fallback) => {
     return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 };
 
-const prefix = `${process.env.REDIS_KEY_PREFIX || 'nitrocine'}:v1`;
+const prefix = `${process.env.REDIS_KEY_PREFIX || 'showlatch'}:v1`;
 const key = (...parts) => [prefix, ...parts.map(String)].join(':');
 
 export const redisKeys = {

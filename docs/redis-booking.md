@@ -9,7 +9,7 @@ Booking creation and the payment callback wait for `Booking.init()` and `SeatRes
 
 ## Redis keys
 
-The default prefix is `nitrocine:v1`; the `nitrocine` part can be changed with `REDIS_KEY_PREFIX`.
+The default prefix is `showlatch:v1`; the `showlatch` part can be changed with `REDIS_KEY_PREFIX`. Existing deployments should keep their current prefix on every instance so caches and locks stay shared during rollout.
 
 | Key pattern | Contents | Default TTL |
 |---|---|---:|
@@ -72,7 +72,7 @@ Unit tests always run. The unique-index integration test only runs against a dis
 
 ```powershell
 $env:ALLOW_INTEGRATION_TESTS='true'
-$env:TEST_MONGODB_URI='mongodb://127.0.0.1:27017/nitrocine_test?replicaSet=rs0'
+$env:TEST_MONGODB_URI='mongodb://127.0.0.1:27017/showlatch_test?replicaSet=rs0'
 npm test
 ```
 

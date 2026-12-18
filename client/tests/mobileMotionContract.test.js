@@ -223,9 +223,9 @@ test('white-on-pink buttons use the AA fill and grey text stays readable on blac
   const navbar = read('components/Navbar.jsx');
   const footer = read('components/Footer.jsx');
 
-  assert.match(css, /--nitro-accent-fill: #d63854;/);
-  assert.match(ruleBody(css, '.movie-card__cta'), /background: var\(--nitro-accent-fill\);/);
-  assert.match(ruleBody(css, '.catalog-state-panel__button'), /background: var\(--nitro-accent-fill\);/);
+  assert.match(css, /--showlatch-accent-fill: #d63854;/);
+  assert.match(ruleBody(css, '.movie-card__cta'), /background: var\(--showlatch-accent-fill\);/);
+  assert.match(ruleBody(css, '.catalog-state-panel__button'), /background: var\(--showlatch-accent-fill\);/);
   assert.match(navbar, /bg-primary-dull hover:bg-\[#c22d48\][^']*'>Login</);
   assert.doesNotMatch(footer, /text-gray-500/);
 });

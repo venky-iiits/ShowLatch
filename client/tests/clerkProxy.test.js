@@ -55,7 +55,7 @@ test('Clerk proxy forwards the request and rewrites upstream redirects', async (
       method: 'POST',
       url: '/api/clerk-proxy?_clerk_path=%2Fsessions&mode=redirect',
       headers: {
-        host: 'nitrocine.vercel.app',
+        host: 'client-seven-mu-47.vercel.app',
         cookie: 'foo=bar',
         'x-vercel-forwarded-for': '203.0.113.5, 10.0.0.1',
         'content-type': 'application/json',
@@ -67,7 +67,7 @@ test('Clerk proxy forwards the request and rewrites upstream redirects', async (
 
     await handleClerkProxy(request, response, {
       CLERK_SECRET_KEY: 'server_fixture_only',
-      CLERK_PROXY_URL: 'https://nitrocine.vercel.app/__clerk',
+      CLERK_PROXY_URL: 'https://client-seven-mu-47.vercel.app/__clerk',
       CLERK_FAPI: 'https://frontend-api.clerk.dev',
     });
     await finished;
@@ -75,7 +75,7 @@ test('Clerk proxy forwards the request and rewrites upstream redirects', async (
     assert.deepEqual(captured, {
       url: 'https://frontend-api.clerk.dev/sessions?mode=redirect',
       method: 'POST',
-      proxyUrl: 'https://nitrocine.vercel.app/__clerk',
+      proxyUrl: 'https://client-seven-mu-47.vercel.app/__clerk',
       secretKey: 'server_fixture_only',
       forwardedFor: '203.0.113.5',
       cookie: 'foo=bar',
@@ -84,7 +84,7 @@ test('Clerk proxy forwards the request and rewrites upstream redirects', async (
     assert.equal(response.statusCode, 307);
     assert.equal(
       response.headers.location,
-      'https://nitrocine.vercel.app/__clerk/sessions/continue?next=1',
+      'https://client-seven-mu-47.vercel.app/__clerk/sessions/continue?next=1',
     );
     assert.match(response.getBody(), /redirected/);
   } finally {
@@ -122,14 +122,14 @@ test('Clerk proxy drops stale compression headers while preserving JSON, cookies
 
       const request = createRequest({
         url: '/api/clerk-proxy?_clerk_path=%2Fv1%2Fenvironment',
-        headers: { host: 'nitrocine.vercel.app' },
+        headers: { host: 'client-seven-mu-47.vercel.app' },
       });
       const response = createResponse();
       const finished = new Promise((resolve) => response.once('finish', resolve));
 
       await handleClerkProxy(request, response, {
         CLERK_SECRET_KEY: 'server_fixture_only',
-        CLERK_PROXY_URL: 'https://nitrocine.vercel.app/__clerk',
+        CLERK_PROXY_URL: 'https://client-seven-mu-47.vercel.app/__clerk',
         CLERK_FAPI: 'https://frontend-api.clerk.dev',
       });
       await finished;
@@ -141,7 +141,7 @@ test('Clerk proxy drops stale compression headers while preserving JSON, cookies
       assert.deepEqual(response.headers['set-cookie'], ['session=proxy-cookie; Path=/; Secure']);
       assert.equal(
         response.headers.location,
-        'https://nitrocine.vercel.app/__clerk/v1/environment?next=1',
+        'https://client-seven-mu-47.vercel.app/__clerk/v1/environment?next=1',
       );
       assert.deepEqual(JSON.parse(response.getBody()), { ok: true, encoding });
     }

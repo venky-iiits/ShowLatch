@@ -1,7 +1,7 @@
 import { buildHeroImageCandidates } from './heroImages.js';
 
 export const HERO_MAX_MOVIES = 5;
-export const HERO_CACHE_KEY = 'nitrocine:hero-catalog-cache-v2';
+export const HERO_CACHE_KEY = 'showlatch:hero-catalog-cache-v2';
 // 5: the line-up became one daily rotation for everyone (hot pair + classics).
 // 6: title and synopsis follow the viewer country; the rest is English.
 // 7: the line-up turns over every 12 hours across the whole catalog, all in English.

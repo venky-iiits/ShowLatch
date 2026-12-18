@@ -1,11 +1,13 @@
-# NitroCine production operations
+# ShowLatch production operations
 
 ## Required production variables
 
-Set these in Vercel/serverless and never commit their values:
+Configure the API on Render and the frontend on Vercel. Keep secrets out of source control.
 
-- Server: `MONGODB_URI`, `REDIS_URL`, `TMDB_API_KEY`, Clerk keys, `CLIENT_URL`, Stripe, and Inngest signing/event keys. The full list with defaults is in `server/.env.example`.
-- Client: `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_BASE_URL=https://nitrocine-server.vercel.app`, and `VITE_ENABLE_MOCK_DATA=false`.
+Set `CLIENT_URL=https://client-seven-mu-47.vercel.app` on Render for CORS and Stripe redirects. Only add trusted extra origins to `CORS_ALLOWED_ORIGINS`. Remove any obsolete domains from both settings and redeploy the API.
+
+- Server: configure MongoDB, Clerk, Stripe and the catalog mode. The full list with defaults is in `server/.env.example`.
+- Client: `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_BASE_URL=https://showlatch.onrender.com`, and `VITE_ENABLE_MOCK_DATA=false`.
 
 The Vercel demo may use Clerk `pk_test_...`/`sk_test_...`; the app logs a warning but continues to boot. Replace both with `pk_live_...`/`sk_live_...` before real users register, sign in, or book tickets.
 
@@ -13,7 +15,7 @@ The liveness endpoint is `GET /api/health`. Readiness is `GET /api/health/ready`
 
 ## Showtime operations
 
-Now Showing is sourced from TMDB `/movie/now_playing` with region `VN` and language `vi-VN`; TMDB supplies movie metadata, not cinema-specific showtimes. NitroCine therefore generates mock showtimes, and only for the movies the home page features: the five Hero posters and the ten Now Showing movies. Each gets three start times a day (09:00 to 23:00, never overlapping) for the next seven Vietnam calendar days. The times are seeded by movie and date, so re-running a sync reuses the same shows instead of adding more.
+Now Showing is sourced from TMDB `/movie/now_playing` with region `VN` and language `vi-VN`; TMDB supplies movie metadata, not cinema-specific showtimes. ShowLatch therefore generates mock showtimes, and only for the movies the home page features: the five Hero posters and the ten Now Showing movies. Each gets three start times a day (09:00 to 23:00, never overlapping) for the next seven Vietnam calendar days. The times are seeded by movie and date, so re-running a sync reuses the same shows instead of adding more.
 
 Showtimes appear in two ways:
 

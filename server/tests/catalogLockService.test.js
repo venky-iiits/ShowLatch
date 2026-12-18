@@ -9,7 +9,7 @@ import {
 
 test('fenced catalog lease increments tokens and rejects stale owners', async () => {
     const originalUrl = process.env.REDIS_URL;
-    const state = globalThis.__nitroCineRedisState;
+    const state = globalThis.__showLatchRedisState;
     const originalClient = state.client;
     const values = new Map();
     let fence = 0;

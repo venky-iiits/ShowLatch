@@ -182,11 +182,11 @@ test('getPublicHomePayload partitions correctly and handles refreshing status', 
     const originalFind = Movie.find;
     
     // Set up Redis Mock state
-    globalThis.__nitroCineRedisState = globalThis.__nitroCineRedisState || {};
-    const originalClient = globalThis.__nitroCineRedisState.client;
+    globalThis.__showLatchRedisState = globalThis.__showLatchRedisState || {};
+    const originalClient = globalThis.__showLatchRedisState.client;
     
     const cacheStore = {};
-    globalThis.__nitroCineRedisState.client = {
+    globalThis.__showLatchRedisState.client = {
         isReady: true,
         isOpen: true,
         get: async (key) => cacheStore[key] || null,
@@ -261,6 +261,6 @@ test('getPublicHomePayload partitions correctly and handles refreshing status', 
         SiteConfig.findOne = originalFindOne;
         CatalogBatch.findById = originalFindById;
         Movie.find = originalFind;
-        globalThis.__nitroCineRedisState.client = originalClient;
+        globalThis.__showLatchRedisState.client = originalClient;
     }
 });

@@ -108,12 +108,12 @@ app.use(async (req, res, next) => {
     );
     const timing = {};
     if (isDatabaseIndependentHomeRequest) {
-        req.nitroTiming = { database: 'bypassed' };
+        req.showLatchTiming = { database: 'bypassed' };
         return next();
     }
     try {
         await connectDB({ ensureIndexes: !isPublicShowRead, timing });
-        req.nitroTiming = timing;
+        req.showLatchTiming = timing;
         next();
     } catch (error) {
         console.error(JSON.stringify({

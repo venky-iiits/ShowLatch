@@ -1,6 +1,6 @@
 import cors from 'cors';
 
-export const PRODUCTION_CLIENT_ORIGIN = 'https://nitrocine.vercel.app';
+export const PRODUCTION_CLIENT_ORIGIN = 'https://client-seven-mu-47.vercel.app';
 
 export const LOCAL_CLIENT_ORIGINS = Object.freeze([
     'http://localhost:5173',

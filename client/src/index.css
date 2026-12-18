@@ -7,18 +7,18 @@
 }
 
 :root {
-  --nitro-bg: #08090c;
-  --nitro-surface: rgba(16, 18, 25, 0.82);
-  --nitro-surface-strong: rgba(19, 22, 31, 0.94);
-  --nitro-border: rgba(255, 255, 255, 0.1);
-  --nitro-accent: #f84565;
+  --showlatch-bg: #08090c;
+  --showlatch-surface: rgba(16, 18, 25, 0.82);
+  --showlatch-surface-strong: rgba(19, 22, 31, 0.94);
+  --showlatch-border: rgba(255, 255, 255, 0.1);
+  --showlatch-accent: #f84565;
   /* Fill for buttons with white text: #f84565 gives 3.5:1, this gives 4.6:1. */
-  --nitro-accent-fill: #d63854;
-  --nitro-accent-fill-hover: #c22d48;
-  --nitro-motion-fast: 160ms;
-  --nitro-motion-base: 240ms;
-  --nitro-motion-slow: 320ms;
-  --nitro-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --showlatch-accent-fill: #d63854;
+  --showlatch-accent-fill-hover: #c22d48;
+  --showlatch-motion-fast: 160ms;
+  --showlatch-motion-base: 240ms;
+  --showlatch-motion-slow: 320ms;
+  --showlatch-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -66,11 +66,11 @@ body {
   background:
     radial-gradient(circle at 92% 2%, rgba(248, 69, 101, 0.08), transparent 26rem),
     radial-gradient(circle at 8% 16%, rgba(37, 71, 138, 0.08), transparent 24rem),
-    var(--nitro-bg);
+    var(--showlatch-bg);
 }
 
 .catalog-header {
-  border-bottom: 1px solid var(--nitro-border);
+  border-bottom: 1px solid var(--showlatch-border);
   padding-bottom: clamp(1.35rem, 3vw, 2rem);
 }
 
@@ -95,7 +95,7 @@ body {
   border: 1px solid rgba(248, 69, 101, 0.3);
   border-radius: 0.8rem;
   background: rgba(248, 69, 101, 0.09);
-  color: var(--nitro-accent);
+  color: var(--showlatch-accent);
 }
 
 .catalog-header__icon svg { width: 1.15rem; height: 1.15rem; }
@@ -109,7 +109,7 @@ body {
 }
 
 .catalog-header__count {
-  border: 1px solid var(--nitro-border);
+  border: 1px solid var(--showlatch-border);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.045);
   padding: 0.28rem 0.6rem;
@@ -138,8 +138,8 @@ body {
 .catalog-header__aside { min-width: 0; }
 
 .catalog-search {
-  transition: border-color var(--nitro-motion-fast) ease, background-color var(--nitro-motion-fast) ease,
-    box-shadow var(--nitro-motion-fast) ease;
+  transition: border-color var(--showlatch-motion-fast) ease, background-color var(--showlatch-motion-fast) ease,
+    box-shadow var(--showlatch-motion-fast) ease;
 }
 
 .catalog-search:focus-within {
@@ -162,9 +162,9 @@ body {
 .catalog-card-skeleton {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--nitro-border);
+  border: 1px solid var(--showlatch-border);
   border-radius: 1rem;
-  background: var(--nitro-surface);
+  background: var(--showlatch-surface);
 }
 
 /* The shine is a gradient layer that slides across with transform. Animating
@@ -212,7 +212,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--nitro-border);
+  border: 1px solid var(--showlatch-border);
   border-radius: 1.5rem;
   background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
   padding: 2rem;
@@ -228,7 +228,7 @@ body {
   border: 1px solid rgba(248, 69, 101, 0.25);
   border-radius: 1rem;
   background: rgba(248, 69, 101, 0.1);
-  color: var(--nitro-accent);
+  color: var(--showlatch-accent);
 }
 
 .catalog-state-panel__icon svg { width: 1.4rem; height: 1.4rem; }
@@ -244,11 +244,11 @@ body {
   margin-top: 1.25rem;
   border: 1px solid rgba(248, 69, 101, 0.5);
   border-radius: 999px;
-  background: var(--nitro-accent-fill);
+  background: var(--showlatch-accent-fill);
   padding: 0.7rem 1.2rem;
   color: #fff;
   font-weight: 800;
-  transition: transform var(--nitro-motion-base) var(--nitro-ease-out), box-shadow var(--nitro-motion-base) var(--nitro-ease-out);
+  transition: transform var(--showlatch-motion-base) var(--showlatch-ease-out), box-shadow var(--showlatch-motion-base) var(--showlatch-ease-out);
 }
 
 .catalog-state-panel__button svg { width: 1rem; height: 1rem; }
@@ -277,7 +277,7 @@ body {
 }
 
 .catalog-grid-item.is-entering {
-  animation: catalog-card-enter 620ms var(--nitro-ease-out) both;
+  animation: catalog-card-enter 620ms var(--showlatch-ease-out) both;
   animation-delay: var(--catalog-card-delay, 0ms);
   /* Dropped after the animation settles so the compositor can release the layer. */
   will-change: transform, opacity;
@@ -317,7 +317,7 @@ body {
   width: 100%;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border: 1px solid var(--nitro-border);
+  border: 1px solid var(--showlatch-border);
   border-radius: 1rem;
   background: #11131a;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
@@ -385,7 +385,7 @@ body {
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--nitro-motion-base) var(--nitro-ease-out);
+  transition: opacity var(--showlatch-motion-base) var(--showlatch-ease-out);
 }
 
 .movie-card__rating {
@@ -405,7 +405,7 @@ body {
   font-weight: 800;
 }
 
-.movie-card__rating svg { width: 0.78rem; height: 0.78rem; fill: var(--nitro-accent); color: var(--nitro-accent); }
+.movie-card__rating svg { width: 0.78rem; height: 0.78rem; fill: var(--showlatch-accent); color: var(--showlatch-accent); }
 
 .movie-card__favorite {
   position: absolute;
@@ -420,11 +420,11 @@ body {
   border-radius: 999px;
   background: rgba(5,6,9,0.66);
   color: white;
-  transition: transform var(--nitro-motion-fast) var(--nitro-ease-out), background-color var(--nitro-motion-fast) ease;
+  transition: transform var(--showlatch-motion-fast) var(--showlatch-ease-out), background-color var(--showlatch-motion-fast) ease;
 }
 
 .movie-card__favorite svg { width: 1rem; height: 1rem; }
-.movie-card__favorite svg.is-favorited { fill: var(--nitro-accent); color: var(--nitro-accent); }
+.movie-card__favorite svg.is-favorited { fill: var(--showlatch-accent); color: var(--showlatch-accent); }
 
 .movie-card__play {
   position: absolute;
@@ -439,7 +439,7 @@ body {
   background: rgba(8,9,12,0.72);
   opacity: 0;
   transform: translate(-50%, -45%) scale(0.82);
-  transition: opacity var(--nitro-motion-base) var(--nitro-ease-out), transform var(--nitro-motion-base) var(--nitro-ease-out);
+  transition: opacity var(--showlatch-motion-base) var(--showlatch-ease-out), transform var(--showlatch-motion-base) var(--showlatch-ease-out);
 }
 
 .movie-card__play svg { width: 1.15rem; height: 1.15rem; margin-left: 0.15rem; fill: currentColor; }
@@ -451,7 +451,7 @@ body {
   bottom: 3.9rem;
   left: 0.7rem;
   display: block;
-  transition: opacity var(--nitro-motion-base) ease, transform var(--nitro-motion-base) var(--nitro-ease-out);
+  transition: opacity var(--showlatch-motion-base) ease, transform var(--showlatch-motion-base) var(--showlatch-ease-out);
 }
 
 .movie-card__title {
@@ -467,7 +467,7 @@ body {
 
 .movie-card__meta { display: flex; min-height: 1rem; align-items: center; gap: 0.55rem; margin-top: 0.4rem; color: rgba(229,231,235,0.74); font-size: 0.66rem; }
 .movie-card__meta > span { display: inline-flex; min-width: 0; align-items: center; gap: 0.25rem; white-space: nowrap; }
-.movie-card__meta svg { width: 0.72rem; height: 0.72rem; flex: none; color: var(--nitro-accent); }
+.movie-card__meta svg { width: 0.72rem; height: 0.72rem; flex: none; color: var(--showlatch-accent); }
 
 .movie-card__cta {
   position: absolute;
@@ -482,11 +482,11 @@ body {
   gap: 0.35rem;
   border: 1px solid rgba(255,143,163,0.5);
   border-radius: 0.75rem;
-  background: var(--nitro-accent-fill);
+  background: var(--showlatch-accent-fill);
   color: white;
   font-size: 0.78rem;
   font-weight: 800;
-  transition: transform var(--nitro-motion-fast) var(--nitro-ease-out), background-color var(--nitro-motion-fast) ease, box-shadow var(--nitro-motion-base) ease;
+  transition: transform var(--showlatch-motion-fast) var(--showlatch-ease-out), background-color var(--showlatch-motion-fast) ease, box-shadow var(--showlatch-motion-base) ease;
 }
 
 .movie-card__cta svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
@@ -530,7 +530,7 @@ body {
   .movie-card:focus-within .movie-card__info,
   .movie-card:focus-within .movie-card__cta { opacity: 1; transform: translate3d(0, 0, 0); }
   .movie-card__favorite:hover { background: rgba(248,69,101,0.2); transform: scale(1.06); }
-  .movie-card__cta:hover { background: var(--nitro-accent-fill-hover); box-shadow: 0 10px 24px rgba(248,69,101,0.28); transform: translateY(-1px); }
+  .movie-card__cta:hover { background: var(--showlatch-accent-fill-hover); box-shadow: 0 10px 24px rgba(248,69,101,0.28); transform: translateY(-1px); }
   .catalog-state-panel__button:hover { box-shadow: 0 12px 30px rgba(248,69,101,0.28); transform: translateY(-2px); }
 
   .catalog-search:hover { border-color: rgba(255, 255, 255, 0.2); }
@@ -700,7 +700,7 @@ label,
 @layer components {
   @media (hover: none) {
     .tap-press {
-      transition: scale 140ms var(--nitro-ease-out);
+      transition: scale 140ms var(--showlatch-ease-out);
     }
 
     .tap-press:active {
@@ -711,7 +711,7 @@ label,
 
 @media (hover: none) {
   .movie-card {
-    transition: transform 180ms var(--nitro-ease-out), border-color 400ms ease, box-shadow 400ms ease;
+    transition: transform 180ms var(--showlatch-ease-out), border-color 400ms ease, box-shadow 400ms ease;
   }
 
   .movie-card:has(.movie-card__main:active, .movie-card__cta:active) {
@@ -779,7 +779,7 @@ label,
 
 .seat {
   position: relative;
-  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, scale 200ms var(--nitro-ease-out);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, scale 200ms var(--showlatch-ease-out);
 }
 
 .seat:active:not(:disabled) {
@@ -806,7 +806,7 @@ label,
 }
 
 .seat-checkout-bar {
-  animation: seat-checkout-enter 280ms var(--nitro-ease-out) both;
+  animation: seat-checkout-enter 280ms var(--showlatch-ease-out) both;
 }
 
 @keyframes seat-checkout-enter {
@@ -840,12 +840,12 @@ label,
 
 .hero-admin-poster,
 .hero-admin-row {
-  animation: hero-admin-enter 380ms var(--nitro-ease-out) both;
+  animation: hero-admin-enter 380ms var(--showlatch-ease-out) both;
   animation-delay: var(--hero-admin-delay, 0ms);
 }
 
 .hero-admin-poster img {
-  transition: transform 420ms var(--nitro-ease-out);
+  transition: transform 420ms var(--showlatch-ease-out);
 }
 
 .hero-admin-poster:hover img {
@@ -868,7 +868,7 @@ label,
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition: transform 260ms var(--nitro-ease-out), background 260ms ease, border-color 260ms ease;
+  transition: transform 260ms var(--showlatch-ease-out), background 260ms ease, border-color 260ms ease;
 }
 
 .trailer-glass-button {
@@ -907,7 +907,7 @@ label,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--nitro-ease-out);
+  transition: transform 700ms var(--showlatch-ease-out);
 }
 
 .trailer-preview:hover .trailer-preview__art {
@@ -971,7 +971,7 @@ label,
 
 
 .trailer-player {
-  transition: box-shadow 420ms var(--nitro-ease-out), transform 420ms var(--nitro-ease-out);
+  transition: box-shadow 420ms var(--showlatch-ease-out), transform 420ms var(--showlatch-ease-out);
 }
 
 /* ---------- Movie details trailer preview ---------- */
@@ -998,7 +998,7 @@ label,
   border-radius: 1.25rem;
   background: linear-gradient(180deg, rgba(20, 22, 30, 0.96), rgba(8, 9, 14, 0.98));
   box-shadow: 0 40px 120px -30px rgba(248, 69, 101, 0.35), 0 24px 60px rgba(0, 0, 0, 0.6);
-  animation: trailer-modal-rise 320ms var(--nitro-ease-out);
+  animation: trailer-modal-rise 320ms var(--showlatch-ease-out);
 }
 
 .trailer-modal__header,

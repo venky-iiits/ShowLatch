@@ -19,8 +19,8 @@ test('production requires CLIENT_URL', () => {
 
 test('CLIENT_URL is validated and normalized', () => {
     assert.equal(
-        getConfiguredClientUrl({ NODE_ENV: 'production', CLIENT_URL: 'https://nitrocine.example.com/path/' }),
-        'https://nitrocine.example.com',
+        getConfiguredClientUrl({ NODE_ENV: 'production', CLIENT_URL: 'https://showlatch.example.com/path/' }),
+        'https://showlatch.example.com',
     );
     assert.throws(
         () => getConfiguredClientUrl({ NODE_ENV: 'production', CLIENT_URL: 'not-a-url' }),

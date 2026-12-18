@@ -27,10 +27,16 @@ const createProbeServer = async (env) => {
     };
 };
 
+test('production trusts only the ShowLatch frontend by default', () => {
+    assert.deepEqual([...getAllowedCorsOrigins({ NODE_ENV: 'production' })], [
+        'https://client-seven-mu-47.vercel.app',
+    ]);
+});
+
 test('normalizes CLIENT_URL and explicit origins into a strict allowlist', () => {
     const origins = getAllowedCorsOrigins({
         NODE_ENV: 'production',
-        CLIENT_URL: 'https://nitrocine.vercel.app/',
+        CLIENT_URL: 'https://client-seven-mu-47.vercel.app/',
         CORS_ALLOWED_ORIGINS: 'https://preview.example.com/path/, https://admin.example.com',
     });
 

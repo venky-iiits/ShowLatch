@@ -1,5 +1,5 @@
 {
-  "name": "nitrocine-client",
+  "name": "showlatch-client",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -34,5 +34,5 @@
     "globals": "^17.5.0",
     "vite": "^8.0.10"
   },
-  "description": "NitroCine web app: browse movies, pick seats and book tickets."
+  "description": "ShowLatch web app: browse movies, pick seats and book tickets."
 }

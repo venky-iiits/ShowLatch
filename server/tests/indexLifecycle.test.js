@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 test('public MongoDB reads skip booking index verification while mutations retain the gate', () => {
     const script = `
         import mongoose from 'mongoose';
-        process.env.MONGODB_URI = 'mongodb://test.invalid/nitrocine';
+        process.env.MONGODB_URI = 'mongodb://test.invalid/showlatch';
         mongoose.connect = async () => ({ mocked: true });
 
         const [dbModule, bookingModule, seatModule, catalogModule, runModule] = await Promise.all([

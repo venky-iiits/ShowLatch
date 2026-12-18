@@ -1,11 +1,17 @@
 import { randomUUID } from 'node:crypto';
 
+// Older Clerk records used the same namespace for profile keys and avatar IDs.
+const legacyPrefix = 'nitro';
+export const PROFILE_METADATA_KEY = 'showLatchProfiles';
+export const readProfileMetadata = (metadata) =>
+    metadata?.[PROFILE_METADATA_KEY] ?? metadata?.[`${legacyPrefix}cineProfiles`];
+
 export const ALLOWED_PROFILE_AVATARS = Object.freeze([
-    'nitro-red',
-    'nitro-violet',
-    'nitro-blue',
-    'nitro-amber',
-    'nitro-mint',
+    'showlatch-red',
+    'showlatch-violet',
+    'showlatch-blue',
+    'showlatch-amber',
+    'showlatch-mint',
 ]);
 
 export class ProfileValidationError extends Error {
@@ -26,6 +32,9 @@ const normalizeName = (value) => {
 };
 
 const normalizeAvatarId = (value) => {
+    if (typeof value === 'string' && value.startsWith(`${legacyPrefix}-`)) {
+        value = `showlatch${value.slice(legacyPrefix.length)}`;
+    }
     if (!ALLOWED_PROFILE_AVATARS.includes(value)) {
         throw new ProfileValidationError('Profile avatar is not allowed.');
     }

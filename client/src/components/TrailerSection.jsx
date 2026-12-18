@@ -1,3 +1,4 @@
+import { readSoundPreference, writeSoundPreference } from '../lib/browserPreferences.js';
 import { isDemoMovieId, LOCAL_DEMO_MODE } from '../services/demoCatalog';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Film, Play, Star, Volume2, VolumeX } from 'lucide-react';
@@ -22,24 +23,6 @@ const YT_PLAYING = 1;
 const YT_BUFFERING = 3;
 // How long to wait for sound-on playback before deciding the browser refused it.
 const SOUND_FALLBACK_MS = 1500;
-const SOUND_PREFERENCE_KEY = 'nitro_trailer_sound';
-
-const readSoundPreference = () => {
-    try {
-        // Sound is on by default; only an explicit mute is remembered.
-        return localStorage.getItem(SOUND_PREFERENCE_KEY) !== 'off';
-    } catch {
-        return true;
-    }
-};
-
-const writeSoundPreference = (soundOn) => {
-    try {
-        localStorage.setItem(SOUND_PREFERENCE_KEY, soundOn ? 'on' : 'off');
-    } catch {
-        // Private browsing or blocked storage: the preference just will not persist.
-    }
-};
 
 const buildEmbedUrl = (key, { autoplay, muted }) => {
     const params = new URLSearchParams({

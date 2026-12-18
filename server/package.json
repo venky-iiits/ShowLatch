@@ -1,7 +1,7 @@
 {
-  "name": "nitrocine-server",
+  "name": "showlatch-server",
   "version": "1.0.0",
-  "description": "NitroCine REST API: movies, showtimes, seat booking and Stripe payments.",
+  "description": "ShowLatch REST API: movies, showtimes, seat booking and Stripe payments.",
   "main": "api/index.js",
   "scripts": {
     "start": "node api/index.js",

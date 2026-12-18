@@ -1,3 +1,4 @@
+import { readSoundPreference, writeSoundPreference } from '../src/lib/browserPreferences.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -15,8 +16,6 @@ test('the home trailer starts itself when it scrolls into view and stops when it
 test('the trailer plays with sound, and only drops to muted when the browser refuses', async () => {
   const source = await read('../src/components/TrailerSection.jsx');
 
-  // Sound on by default; only an explicit mute is remembered.
-  assert.match(source, /localStorage\.getItem\(SOUND_PREFERENCE_KEY\) !== 'off'/);
   assert.match(source, /useState\(readSoundPreference\)/);
   assert.match(source, /const muted = !soundOn \|\| soundBlocked \|\| \(!userStarted && !hasGesture\);/);
 
@@ -170,4 +169,19 @@ test('the movie poster grows downward on hover so the artwork is never cropped a
   const posterRule = css.slice(css.indexOf('.movie-card__poster {'));
   assert.match(posterRule.slice(0, 600), /transform-origin: top center;/);
   assert.match(css, /\.movie-card \{[\s\S]*?overflow: hidden;/);
+});
+
+test('trailer sound defaults on and respects existing and updated preferences', (t) => {
+  const saved = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: (key) => saved.get(key) ?? null,
+    setItem: (key, value) => saved.set(key, value),
+  } });
+  t.after(() => { delete globalThis.localStorage; });
+  assert.equal(readSoundPreference(), true);
+  saved.set('nitro_trailer_sound', 'off');
+  assert.equal(readSoundPreference(), false);
+  writeSoundPreference(true);
+  assert.equal(saved.get('showlatch_trailer_sound'), 'on');
+  assert.equal(readSoundPreference(), true);
 });

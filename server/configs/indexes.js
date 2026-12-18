@@ -3,8 +3,8 @@ import SeatReservation from '../models/SeatReservation.js';
 import CatalogBatch from '../models/CatalogBatch.js';
 import CatalogRefreshRun from '../models/CatalogRefreshRun.js';
 
-const state = globalThis.__nitroCineIndexState || { promise: null, ready: false };
-globalThis.__nitroCineIndexState = state;
+const state = globalThis.__showLatchIndexState || { promise: null, ready: false };
+globalThis.__showLatchIndexState = state;
 
 export const ensureCriticalIndexes = async () => {
     if (state.ready) return true;

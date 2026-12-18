@@ -9,7 +9,7 @@ const poster = 'http://127.0.0.1:4174/mobile-hero-poster.png';
 const movies = Array.from({ length: 10 }, (_, index) => ({
   _id: String(1000 + index),
   id: String(1000 + index),
-  title: index === 0 ? 'Nitro Night' : `Movie ${index + 1}`,
+  title: index === 0 ? 'ShowLatch Night' : `Movie ${index + 1}`,
   overview: 'A cinematic journey made for the big screen and unforgettable moments.',
   poster_path: poster,
   backdrop_path: poster,
@@ -59,7 +59,7 @@ for (const viewport of [
     await expect(page.locator('.app-navbar')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
     await expect(page.locator('.hero-section')).toBeVisible();
-    await expect(page.locator('.hero-title')).toContainText('Nitro Night');
+    await expect(page.locator('.hero-title')).toContainText('ShowLatch Night');
     await expect(page.locator('.hero-section iframe')).toHaveCount(0);
     await expect(page.getByTestId('mobile-auth-entry')).toHaveCount(0);
     await expect(page.getByTestId('profile-picker')).toHaveCount(0);
@@ -94,7 +94,7 @@ test('phone menu opens over a locked page, takes focus, and closes on Escape', a
   await page.setViewportSize({ width: 390, height: 844 });
   await mockHomeApis(page);
   await page.goto('/');
-  await expect(page.locator('.hero-title')).toContainText('Nitro Night');
+  await expect(page.locator('.hero-title')).toContainText('ShowLatch Night');
 
   const menuButton = page.getByRole('button', { name: 'Open menu' });
   await menuButton.click();
@@ -171,7 +171,7 @@ test('movie details puts the booking button on the first phone screen', async ({
   const movie = await mockMovieDetails(page);
   await page.goto(`/movies/${movie.id}`);
 
-  await expect(page.getByRole('heading', { name: 'Nitro Night', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ShowLatch Night', level: 1 })).toBeVisible();
   const buy = page.getByRole('link', { name: 'Buy Tickets' });
   const box = await buy.boundingBox();
   expect(box.y + box.height).toBeLessThanOrEqual(844);
@@ -293,9 +293,9 @@ test('a phone turned sideways shows details side by side with Buy Tickets on scr
   const movie = await mockMovieDetails(page);
   await page.goto(`/movies/${movie.id}`);
 
-  const title = page.getByRole('heading', { name: 'Nitro Night', level: 1 });
+  const title = page.getByRole('heading', { name: 'ShowLatch Night', level: 1 });
   await expect(title).toBeVisible();
-  const poster = page.getByRole('img', { name: 'Nitro Night' }).first();
+  const poster = page.getByRole('img', { name: 'ShowLatch Night' }).first();
   const [posterBox, titleBox] = await Promise.all([poster.boundingBox(), title.boundingBox()]);
   expect(titleBox.x).toBeGreaterThan(posterBox.x + posterBox.width - 1);
   const buy = await page.getByRole('link', { name: 'Buy Tickets' }).boundingBox();

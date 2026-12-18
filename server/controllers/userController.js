@@ -6,13 +6,14 @@ import {
     createDefaultProfile,
     createProfileCollection,
     deleteProfileFromCollection,
+    PROFILE_METADATA_KEY,
     ProfileValidationError,
+    readProfileMetadata,
     sanitizeProfiles,
     updateProfileCollection,
 } from "../services/userProfileService.js";
 import { AvatarSyncError, syncGoogleAvatar } from "../services/avatarSyncService.js";
 
-const PROFILE_METADATA_KEY = 'nitrocineProfiles';
 const MAX_FAVORITES = 200;
 const isValidMovieId = (value) => /^\d{1,12}$/.test(String(value ?? ''));
 
@@ -69,7 +70,7 @@ export const createUserProfileHandlers = (client) => ({
         try {
             const userId = requireUserId(req);
             const user = await client.users.getUser(userId);
-            let profiles = sanitizeProfiles(user.privateMetadata?.[PROFILE_METADATA_KEY]);
+            let profiles = sanitizeProfiles(readProfileMetadata(user.privateMetadata));
             if (!profiles.length) {
                 profiles = await persistProfiles(client, userId, user, [createDefaultProfile(getDisplayName(user))]);
             }
@@ -83,7 +84,7 @@ export const createUserProfileHandlers = (client) => ({
         try {
             const userId = requireUserId(req);
             const user = await client.users.getUser(userId);
-            const profiles = createProfileCollection(user.privateMetadata?.[PROFILE_METADATA_KEY], req.body);
+            const profiles = createProfileCollection(readProfileMetadata(user.privateMetadata), req.body);
             await persistProfiles(client, userId, user, profiles);
             return res.status(201).json({ success: true, profiles, profile: profiles.at(-1) });
         } catch (error) {
@@ -95,7 +96,7 @@ export const createUserProfileHandlers = (client) => ({
         try {
             const userId = requireUserId(req);
             const user = await client.users.getUser(userId);
-            const profiles = updateProfileCollection(user.privateMetadata?.[PROFILE_METADATA_KEY], req.params.profileId, req.body);
+            const profiles = updateProfileCollection(readProfileMetadata(user.privateMetadata), req.params.profileId, req.body);
             await persistProfiles(client, userId, user, profiles);
             return res.json({ success: true, profiles, profile: profiles.find((item) => item.id === req.params.profileId) });
         } catch (error) {
@@ -107,7 +108,7 @@ export const createUserProfileHandlers = (client) => ({
         try {
             const userId = requireUserId(req);
             const user = await client.users.getUser(userId);
-            const profiles = deleteProfileFromCollection(user.privateMetadata?.[PROFILE_METADATA_KEY], req.params.profileId);
+            const profiles = deleteProfileFromCollection(readProfileMetadata(user.privateMetadata), req.params.profileId);
             await persistProfiles(client, userId, user, profiles);
             return res.json({ success: true, profiles });
         } catch (error) {

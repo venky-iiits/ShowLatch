@@ -2,7 +2,7 @@
 
 ## Why a booking can exist before Stripe checkout
 
-NitroCine reserves inventory in MongoDB before calling Stripe. The booking transaction creates a pending `Booking` and one held `SeatReservation` per seat; Redis mirrors the hold with a TTL. This guarantees that a slow or unavailable payment provider cannot create double booking.
+ShowLatch reserves inventory in MongoDB before calling Stripe. The booking transaction creates a pending `Booking` and one held `SeatReservation` per seat; Redis mirrors the hold with a TTL. This guarantees that a slow or unavailable payment provider cannot create double booking.
 
 If Stripe session creation fails, the booking remains pending until `holdExpiresAt`. The API returns `retryPayment: true`, `bookingId`, and `/api/booking/pay-now`. The client moves the user to **My Bookings**; it must not call `/api/booking/create` again for the same seats.
 
@@ -10,7 +10,7 @@ If Stripe session creation fails, the booking remains pending until `holdExpires
 
 Set these variables in the server deployment for Production, Preview when needed, and redeploy:
 
-- `CLIENT_URL`: canonical frontend origin such as `https://nitrocine.vercel.app`; required in production and normalized without a trailing slash.
+- `CLIENT_URL`: canonical frontend origin such as `https://client-seven-mu-47.vercel.app`; required in production and normalized without a trailing slash.
 - `STRIPE_SECRET_KEY`: Stripe server secret used to create Checkout Sessions.
 - `STRIPE_WEBHOOK_SECRET`: signing secret for `/api/webhooks/stripe`.
 - `REDIS_URL`: Redis connection string for holds, locks, cache, and idempotency.

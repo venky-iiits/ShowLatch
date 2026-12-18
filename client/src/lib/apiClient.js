@@ -84,7 +84,7 @@ apiClient.interceptors.response.use(undefined, async (error) => {
   const status = Number(error?.response?.status);
   if (
     !config
-    || config._nitroRetry
+    || config._showLatchRetry
     || !RETRYABLE_READ_METHODS.has(method)
     || !RETRYABLE_STATUS_CODES.has(status)
     || config.signal?.aborted
@@ -92,7 +92,7 @@ apiClient.interceptors.response.use(undefined, async (error) => {
     throw error;
   }
 
-  config._nitroRetry = true;
+  config._showLatchRetry = true;
   await wait(API_RETRY_DELAY_MS);
   if (config.signal?.aborted) throw error;
   return apiClient.request(config);

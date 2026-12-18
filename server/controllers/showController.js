@@ -159,7 +159,7 @@ export const createGetHomeNowShowingHandler = ({
         });
         const value = result?.value;
         const timing = {
-            ...(req.nitroTiming || {}),
+            ...(req.showLatchTiming || {}),
             ...(result?.timing || {}),
             totalMs: performance.now() - startedAt,
         };
@@ -223,7 +223,7 @@ export const createGetHomeNowShowingHandler = ({
         }));
         return res.json({ success: true, data: value });
     } catch (error) {
-        const timing = { ...(req.nitroTiming || {}), totalMs: performance.now() - startedAt };
+        const timing = { ...(req.showLatchTiming || {}), totalMs: performance.now() - startedAt };
         res.set('Cache-Control', 'private, no-store');
         setTimingHeader(res, timing);
         console.error(JSON.stringify({

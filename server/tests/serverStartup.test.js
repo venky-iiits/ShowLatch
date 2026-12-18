@@ -11,14 +11,14 @@ const serverEntryUrl = new URL('../api/index.js', import.meta.url).href;
 
 test('Vercel serverless entrypoint imports without local secrets', async (t) => {
     // Use an empty working directory so dotenv cannot load a developer's local secrets.
-    const workingDirectory = await mkdtemp(path.join(tmpdir(), 'nitrocine-startup-'));
+    const workingDirectory = await mkdtemp(path.join(tmpdir(), 'showlatch-startup-'));
     t.after(() => rm(workingDirectory, { recursive: true, force: true }));
 
     const env = {
         ...process.env,
         VERCEL: '1',
         NODE_ENV: 'test',
-        CLIENT_URL: 'https://nitrocine.vercel.app/',
+        CLIENT_URL: 'https://client-seven-mu-47.vercel.app/',
         CORS_ALLOWED_ORIGINS: '',
         REDIS_URL: '',
         MONGODB_URI: '',

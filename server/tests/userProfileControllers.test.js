@@ -26,7 +26,7 @@ test('profile writes use authenticated identity and preserve favorites and unrel
       getUser: async (userId) => {
         calls.getUserId = userId;
         return {
-          fullName: 'Nitro User',
+          fullName: 'ShowLatch User',
           privateMetadata: { favorites: ['historical-movie'], role: 'member', unrelated: { safe: true } },
         };
       },
@@ -40,7 +40,7 @@ test('profile writes use authenticated identity and preserve favorites and unrel
   const res = response();
   await createProfile({
     auth: () => ({ userId: 'authenticated-user' }),
-    body: { name: 'An', avatarId: 'nitro-blue' },
+    body: { name: 'An', avatarId: 'showlatch-blue' },
     params: { userId: 'attacker-controlled-user' },
   }, res);
 
@@ -50,6 +50,35 @@ test('profile writes use authenticated identity and preserve favorites and unrel
   assert.deepEqual(calls.metadata.favorites, ['historical-movie']);
   assert.equal(calls.metadata.role, 'member');
   assert.deepEqual(calls.metadata.unrelated, { safe: true });
-  assert.equal(calls.metadata.nitrocineProfiles.length, 1);
+  assert.equal(calls.metadata.showLatchProfiles.length, 1);
   assert.deepEqual(Object.keys(res.state.body.profile).sort(), ['avatarId', 'id', 'isKids', 'name']);
+});
+
+test('existing Clerk profiles survive the rename and later edits take precedence', async () => {
+  const prefix = 'nitro';
+  const original = { id: 'p1', name: 'Sam', avatarId: `${prefix}-mint`, isKids: true };
+  const metadata = { [`${prefix}cineProfiles`]: [original], role: 'owner' };
+  let writes = 0;
+  const { getProfiles, updateProfile } = createUserProfileHandlers({
+    users: {
+      getUser: async () => ({ privateMetadata: metadata }),
+      updateUserMetadata: async (_, input) => {
+        writes += 1;
+        Object.assign(metadata, input.privateMetadata);
+      },
+    },
+  });
+  const req = { auth: () => ({ userId: 'u1' }), params: { profileId: 'p1' }, body: { name: 'Sammy' } };
+  const before = response();
+  await getProfiles(req, before);
+  assert.deepEqual(before.state.body.profiles, [{ ...original, avatarId: 'showlatch-mint' }]);
+  assert.equal(writes, 0);
+
+  await updateProfile(req, response());
+  const after = response();
+  await getProfiles(req, after);
+  assert.equal(writes, 1);
+  assert.deepEqual(metadata.showLatchProfiles, [{ ...original, name: 'Sammy', avatarId: 'showlatch-mint' }]);
+  assert.deepEqual(after.state.body.profiles, metadata.showLatchProfiles);
+  assert.equal(metadata.role, 'owner');
 });

@@ -1,12 +1,12 @@
 import { createClient } from 'redis';
 
-const state = globalThis.__nitroCineRedisState || {
+const state = globalThis.__showLatchRedisState || {
     client: null,
     connectPromise: null,
     lastError: null,
 };
 
-globalThis.__nitroCineRedisState = state;
+globalThis.__showLatchRedisState = state;
 
 const getMaxReconnectAttempts = () => {
     const configured = Number(process.env.REDIS_MAX_RECONNECT_ATTEMPTS);
